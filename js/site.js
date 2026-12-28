@@ -33,6 +33,9 @@
   nav.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && head.classList.contains('open')) { open(false); menu.focus(); } });
 
+  // ——— Логотип загружает страницу заново, с самого верха
+  $('.logo').addEventListener('click', e => { e.preventDefault(); location.replace(location.pathname); });
+
   // ——— Прокрутка: белая шапка, текущий раздел в меню, кнопка «наверх»
   const links = [...nav.children].map(a => [a, $(a.hash)]);
   const up = $('#up'), contact = $('#contact');
