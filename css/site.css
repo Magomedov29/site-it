@@ -31,6 +31,7 @@ header { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-item
 header.solid, header.open { background: var(--white); border-color: var(--line) }
 .logo { display: flex; align-items: center; min-height: 44px }
 .logo svg { width: 84px; height: 42px; fill: var(--white); transition: fill .25s }
+[dir=ltr] .logo svg { width: 76px }
 :is(.solid, .open) .logo svg { fill: var(--ink) }
 nav { display: flex; gap: clamp(18px, 2.2vw, 36px); margin-inline: auto }
 .lang { display: flex; gap: 14px }
@@ -122,6 +123,7 @@ figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid
 .contact .btn:hover { background: var(--white) }
 footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px var(--gutter) 32px; border-top: 1px solid rgb(255 255 255 / .14); font-size: 15px; color: #a9c3c6 }
 .mark { width: 76px; height: 38px; fill: var(--white) }
+[dir=ltr] .mark { width: 68px }
 
 /* наверх: липнет к низу экрана, в конце страницы остаётся над подвалом */
 .up { position: sticky; z-index: 3; bottom: 20px; display: grid; place-items: center; width: 44px; height: 44px; margin-block: -64px 20px; margin-inline: auto 14px; border-radius: 50%; background: var(--ink); color: var(--white); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .3s, transform .3s, visibility .3s, background .3s, color .3s }

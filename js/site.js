@@ -7,7 +7,7 @@
   const read = e => e.tagName === 'UL' ? [...e.children].map(li => li.textContent) : e.textContent;
   const write = (e, v) => { if (e.tagName === 'UL') [...e.children].forEach((li, i) => { li.textContent = v[i]; }); else e.textContent = v; };
   const texts = $$('[data-t]'), labels = $$('[data-t-label]'), langs = $$('[data-lang]');
-  const about = $('meta[name=description]');
+  const about = $('meta[name=description]'), logos = $$('.logo use, .mark use');
   copy.ar = { title: document.title, description: about.content, copied: 'تم النسخ', select: 'حدّده وانسخه' };
   for (const e of texts) copy.ar[e.dataset.t] = read(e);
   for (const e of labels) copy.ar[e.dataset.tLabel] = e.ariaLabel;
@@ -22,6 +22,7 @@
     for (const e of texts) write(e, t[e.dataset.t]);
     for (const e of labels) e.ariaLabel = t[e.dataset.tLabel];
     for (const b of langs) b.ariaPressed = String(b.dataset.lang === lang);
+    for (const e of logos) e.setAttribute('href', lang === 'ar' ? '#logo' : '#logo-latin');
     try { localStorage.setItem('kiro-lang', lang); } catch {}
   };
   for (const b of langs) b.addEventListener('click', () => { setLang(b.dataset.lang); update(); });
