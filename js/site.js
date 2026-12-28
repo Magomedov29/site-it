@@ -48,6 +48,22 @@
   addEventListener('resize', update);
   up.addEventListener('click', () => scrollTo({ top: 0 })); // плавность задаёт scroll-behavior
 
+  // ——— Появление: блоки всплывают, входя на экран, и растворяются, уходя с него в любую сторону
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const watch = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting, boundingClientRect } of entries) {
+        target.classList.toggle('away', !isIntersecting);
+        target.classList.toggle('over', !isIntersecting && boundingClientRect.top < innerHeight / 2);
+      }
+    }, { root: document, rootMargin: '-130px 0px -8%' });
+    for (const e of $$('.hero h1, .lead > *, .block h2, .intro p, .rows > li > *, .field, figcaption, .term, .contact > *')) {
+      const place = [...e.parentElement.children].indexOf(e);
+      e.style.setProperty('--wait', `${e.closest('.rows, .terms') ? place % 3 * 90 : 0}ms`); // соседи идут друг за другом
+      e.classList.add('reveal');
+      watch.observe(e);
+    }
+  }
+
   // ——— Копирование адреса
   const mail = $('#mail'), button = $('#copy');
   let timer;
