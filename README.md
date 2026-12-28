@@ -10,7 +10,7 @@
 | Английские и русские тексты | `js/copy.js` |
 | Цвета и размеры | `css/site.css`, блок `:root` |
 
-Aqua Splash: `#85CED1`, тёмный: `#06292D`. Шрифты Kufam, Readex Pro и Onest лежат в `fonts/` под лицензией OFL.
+Главный цвет: `#2ADBD5`, второй, Aqua Splash: `#85CED1`, тёмный: `#06292D`. Шрифты Kufam, Readex Pro и Onest лежат в `fonts/` под лицензией OFL.
 
 ## Демо
 

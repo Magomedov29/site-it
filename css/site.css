@@ -1,6 +1,7 @@
 :root {
   color-scheme: light;
-  --aqua: #85ced1;
+  --bright: #2adbd5; /* главный цвет */
+  --aqua: #85ced1; /* второй */
   --ink: #06292d;
   --quiet: #48656a;
   --white: #fff;
@@ -20,13 +21,13 @@ h1, h2, h3 { text-wrap: balance; font-family: Kufam, Onest, Tahoma, sans-serif; 
 a { color: inherit; text-decoration: none }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px }
-::selection { background: var(--ink); color: var(--aqua) }
+::selection { background: var(--ink); color: var(--bright) }
 
 .btn { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 6px; background: var(--ink); color: var(--white); font-weight: 500; white-space: nowrap; transition: background .2s, color .2s }
 .btn:hover { background: #124a51 }
 
 /* шапка: на первом экране в цвет фона, дальше белая */
-header { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; gap: clamp(20px, 3vw, 48px); height: 72px; padding-inline: var(--gutter); background: var(--aqua); border-bottom: 1px solid transparent; transition: background .25s, border-color .25s }
+header { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; gap: clamp(20px, 3vw, 48px); height: 72px; padding-inline: var(--gutter); background: var(--bright); border-bottom: 1px solid transparent; transition: background .25s, border-color .25s }
 header.solid, header.open { background: var(--white); border-color: var(--line) }
 .logo { display: flex; align-items: center; min-height: 44px }
 .logo svg { width: 84px; height: 42px; fill: var(--white); transition: fill .25s }
@@ -47,7 +48,7 @@ header:is(.solid, .open) :is(nav [aria-current], .lang [aria-pressed=true]) { co
 .open .menu i:first-child { transform: translateY(4.5px) rotate(45deg) }
 .open .menu i:last-child { transform: translateY(-4.5px) rotate(-45deg) }
 
-.hero { display: flex; flex-direction: column; justify-content: end; gap: clamp(28px, 4vw, 56px); min-height: min(88vh, 900px); min-height: min(88svh, 900px); padding: 120px var(--gutter) clamp(36px, 5vw, 72px); background: var(--aqua) }
+.hero { display: flex; flex-direction: column; justify-content: end; gap: clamp(28px, 4vw, 56px); min-height: min(88vh, 900px); min-height: min(88svh, 900px); padding: 120px var(--gutter) clamp(36px, 5vw, 72px); background: var(--bright) }
 .hero h1 { max-width: 15em; font-size: clamp(38px, 6.2vw, 108px); line-height: 1.25 }
 :lang(en) .hero h1, :lang(ru) .hero h1 { line-height: 1.02; letter-spacing: -.035em }
 :lang(ru) .hero h1 { font-size: clamp(34px, 5.8vw, 100px) }
@@ -104,19 +105,20 @@ figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid
 .bars i { height: 14px; width: var(--w); border-radius: 7px; background: var(--aqua) }
 .bars b { font-weight: 600; text-align: end }
 
+.block.approach { scroll-margin-top: -44px; padding-top: var(--gap); background: var(--aqua) }
 .terms { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 4.4vw, 68px) clamp(28px, 4vw, 72px); margin-top: clamp(32px, 4vw, 60px) }
 .term { padding-top: 22px; border-top: 2px solid var(--ink) }
 .term h3 { font-size: clamp(28px, 2.5vw, 38px) }
-.term p { max-width: 32em; margin-top: 10px; color: var(--quiet) }
+.term p { max-width: 32em; margin-top: 10px }
 
 .contact, footer { background: var(--ink); color: var(--white) }
 /* ссылка «Контакт» ставит заголовок сразу под шапку, чтобы внизу был виден весь подвал */
 .contact { --pad: var(--gap); scroll-margin-top: calc(-40px - var(--pad)); padding: var(--pad) var(--gutter); display: flex; flex-direction: column; align-items: start }
 .contact h2 { font-size: clamp(40px, 6vw, 92px) }
 .contact p { margin-top: 12px; font-size: 18px; color: #a9c3c6 }
-.mail { margin-block: clamp(40px, 5vw, 76px) 28px; font: 500 clamp(26px, 4.6vw, 72px)/1.15 Onest, system-ui, sans-serif; letter-spacing: -.03em; color: var(--aqua); white-space: nowrap; transition: color .2s }
+.mail { margin-block: clamp(40px, 5vw, 76px) 28px; font: 500 clamp(26px, 4.6vw, 72px)/1.15 Onest, system-ui, sans-serif; letter-spacing: -.03em; color: var(--bright); white-space: nowrap; transition: color .2s }
 .mail:hover { color: var(--white) }
-.contact .btn { background: var(--aqua); color: var(--ink) }
+.contact .btn { background: var(--bright); color: var(--ink) }
 .contact .btn:hover { background: var(--white) }
 footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px var(--gutter) 32px; border-top: 1px solid rgb(255 255 255 / .14); font-size: 15px; color: #a9c3c6 }
 .mark { width: 76px; height: 38px; fill: var(--white) }
@@ -124,8 +126,8 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 /* наверх: липнет к низу экрана, в конце страницы остаётся над подвалом */
 .up { position: sticky; z-index: 3; bottom: 20px; display: grid; place-items: center; width: 44px; height: 44px; margin-block: -64px 20px; margin-inline: auto 14px; border-radius: 50%; background: var(--ink); color: var(--white); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .3s, transform .3s, visibility .3s, background .3s, color .3s }
 .up.on { opacity: 1; visibility: visible; transform: none }
-.up.deep { background: var(--aqua); color: var(--ink) }
-.up:focus-visible { border-radius: 50%; outline-color: var(--aqua) }
+.up.deep { background: var(--bright); color: var(--ink) }
+.up:focus-visible { border-radius: 50%; outline-color: var(--bright) }
 .up.deep:focus-visible { outline-color: var(--white) }
 .up svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s }
 .up:hover svg { transform: translateY(-3px) }
