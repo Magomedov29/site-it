@@ -1,7 +1,5 @@
-dist/
 shots/
 node_modules/
-.netlify/
 .env*
 *.zip
 .DS_Store

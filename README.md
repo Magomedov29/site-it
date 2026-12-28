@@ -16,6 +16,6 @@ Aqua Splash: `#85CED1`, тёмный: `#06292D`. Шрифты Kufam, Readex Pro 
 
 Адрес: https://magomedov29.github.io/site-it/ (GitHub Pages, ветка `main`, корень). Обновляется само после каждого push. От поисковиков закрыто строкой `noindex` в `index.html`: перед запуском боевого сайта её нужно удалить.
 
-Прежнее демо: https://kiro-tech-demo.netlify.app. `demo/build.sh` собирает его в `dist/`. Для боевого сайта папки `demo/` и `tools/` не нужны.
+Для боевого сайта папка `tools/` не нужна.
 
-`node tools/check.js <адрес>` проверяет сайт на шести размерах экрана (нужен Playwright).
+`node tools/check.js <адрес>` проверяет сайт на десяти размерах экрана и трёх языках (нужен Playwright).
