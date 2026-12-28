@@ -2,6 +2,7 @@
 // Нужен Playwright. Снимки ложатся в shots/. При ошибке код выхода 1.
 const { chromium } = require('playwright');
 const url = process.argv[2];
+const pages = { ar: '', en: 'en/', ru: 'ru/' };
 const proxy = url.startsWith('https') && process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined;
 const sizes = [[1920, 950], [1920, 721], [1440, 900], [1366, 610], [1280, 640], [1000, 800], [820, 1100], [390, 844], [390, 660], [360, 640]];
 
@@ -11,13 +12,15 @@ const check = async (browser, [width, height]) => {
   page.on('pageerror', e => fail('-', e.message));
   page.on('response', r => { if (r.status() > 399) fail('-', `${r.status()} ${r.url()}`); });
   await page.goto(url);
-  for (const lang of ['ar', 'en', 'ru']) {
+  for (const lang in pages) {
     await page.click(`[data-lang=${lang}]`);
+    await page.waitForURL(u => u.pathname === new URL(url + pages[lang]).pathname);
+    if (await page.evaluate(() => document.documentElement.lang) !== lang) fail(lang, 'открылся другой язык');
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: `shots/${width}x${height}-${lang}.png`, fullPage: true });
     const { wide, empty } = await page.evaluate(() => ({
       wide: document.documentElement.scrollWidth - innerWidth,
-      empty: [...document.querySelectorAll('[data-t]')].filter(e => !e.textContent || e.textContent.includes('undefined')).length,
+      empty: [...document.querySelectorAll('h1, h2, h3, p, li, nav a, .btn')].filter(e => !e.textContent || e.textContent.includes('undefined')).length,
     }));
     if (wide > 0) fail(lang, `страница шире экрана на ${wide}px`);
     if (empty) fail(lang, `пустых текстов: ${empty}`);
@@ -42,10 +45,31 @@ const check = async (browser, [width, height]) => {
   return errors;
 };
 
+// то, что читают поисковики: без скриптов, как в исходном коде страницы
+const checkSeo = async browser => {
+  const context = await browser.newContext({ javaScriptEnabled: false }), page = await context.newPage(), errors = [];
+  for (const lang in pages) {
+    await page.goto(url + pages[lang]);
+    const get = (css, name) => page.locator(css).evaluateAll((all, name) => all.map(e => name ? e.getAttribute(name) : e.textContent), name);
+    const [title] = await get('title'), [about] = await get('meta[name=description]', 'content');
+    const [canonical] = await get('link[rel=canonical]', 'href'), langs = await get('link[hreflang]', 'hreflang');
+    if (title.length < 30 || title.length > 70) errors.push(`${lang}: длина заголовка ${title.length}`);
+    if (about.length < 100 || about.length > 180) errors.push(`${lang}: длина описания ${about.length}`);
+    if (!canonical.endsWith(`/${pages[lang]}`)) errors.push(`${lang}: canonical ${canonical}`);
+    if (langs.join() !== 'ar,en,ru,x-default') errors.push(`${lang}: hreflang ${langs}`);
+    if ((await get('h1')).length !== 1) errors.push(`${lang}: главный заголовок не один`);
+    JSON.parse((await get('script[type="application/ld+json"]'))[0]);
+    const image = await context.request.get(`${url}og/${lang}.png`);
+    if (!image.ok()) errors.push(`${lang}: нет картинки для карточки`);
+  }
+  await context.close();
+  return errors;
+};
+
 (async () => {
   const browser = await chromium.launch({ proxy });
-  const errors = (await Promise.all(sizes.map(size => check(browser, size)))).flat();
+  const errors = (await Promise.all([checkSeo(browser), ...sizes.map(size => check(browser, size))])).flat();
   await browser.close();
-  console.log(errors.length ? errors.join('\n') : `Всё в порядке: ${sizes.length} размеров, 3 языка`);
+  console.log(errors.length ? errors.join('\n') : `Всё в порядке: ${sizes.length} размеров, 3 языка, разметка для поиска`);
   process.exitCode = errors.length ? 1 : 0;
 })();

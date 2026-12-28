@@ -35,14 +35,14 @@ header.solid, header.open { background: var(--white); border-color: var(--line) 
 :is(.solid, .open) .logo svg { fill: var(--ink) }
 nav { display: flex; gap: clamp(18px, 2.2vw, 36px); margin-inline: auto }
 .lang { display: flex; gap: 14px }
-header :is(nav a, .lang button) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 28px; font-size: 16px; transition: color .25s }
+header :is(nav a, .lang a) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 28px; font-size: 16px; transition: color .25s }
 /* текущий раздел и язык: белые на цвете, на белой шапке тёмные среди серых */
-header :is([aria-current], [aria-pressed=true]) { color: var(--white) }
-header:is(.solid, .open) :is(nav a, .lang button) { color: #6b8286 }
-header:is(.solid, .open) :is(nav [aria-current], .lang [aria-pressed=true]) { color: var(--ink) }
+header [aria-current] { color: var(--white) }
+header:is(.solid, .open) :is(nav a, .lang a) { color: #6b8286 }
+header:is(.solid, .open) :is(nav, .lang) [aria-current] { color: var(--ink) }
 @media (hover: hover) {
-  header :is(nav a, .lang button):hover { color: var(--white) }
-  header:is(.solid, .open) :is(nav a, .lang button):hover { color: var(--ink) }
+  header :is(nav a, .lang a):hover { color: var(--white) }
+  header:is(.solid, .open) :is(nav a, .lang a):hover { color: var(--ink) }
 }
 .menu { flex: none; display: none; place-content: center; gap: 7px; width: 44px; height: 44px; margin-inline-end: -10px }
 .menu i { width: 24px; height: 2px; background: var(--ink); transition: transform .25s }

@@ -1,31 +1,6 @@
 {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const root = document.documentElement, copy = window.KIRO_COPY;
-
-  // ——— Языки: арабский забираем из разметки
-  // список <ul> хранится массивом, всё остальное — строкой
-  const read = e => e.tagName === 'UL' ? [...e.children].map(li => li.textContent) : e.textContent;
-  const write = (e, v) => { if (e.tagName === 'UL') [...e.children].forEach((li, i) => { li.textContent = v[i]; }); else e.textContent = v; };
-  const texts = $$('[data-t]'), labels = $$('[data-t-label]'), langs = $$('[data-lang]');
-  const about = $('meta[name=description]'), logos = $$('.logo use, .mark use');
-  copy.ar = { title: document.title, description: about.content, copied: 'تم النسخ', select: 'حدّده وانسخه' };
-  for (const e of texts) copy.ar[e.dataset.t] = read(e);
-  for (const e of labels) copy.ar[e.dataset.tLabel] = e.ariaLabel;
-  let t = copy.ar;
-  const setLang = lang => {
-    if (!copy[lang]) return;
-    t = copy[lang];
-    root.lang = lang;
-    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.title = t.title;
-    about.content = t.description;
-    for (const e of texts) write(e, t[e.dataset.t]);
-    for (const e of labels) e.ariaLabel = t[e.dataset.tLabel];
-    for (const b of langs) b.ariaPressed = String(b.dataset.lang === lang);
-    for (const e of logos) e.setAttribute('href', lang === 'ar' ? '#logo' : '#logo-latin');
-    try { localStorage.setItem('kiro-lang', lang); } catch {}
-  };
-  for (const b of langs) b.addEventListener('click', () => { setLang(b.dataset.lang); update(); });
+  const root = document.documentElement;
 
   // ——— Меню на телефоне
   const head = $('header'), nav = $('#nav'), menu = $('#menu');
@@ -38,6 +13,7 @@
   $('.logo').addEventListener('click', e => { e.preventDefault(); location.replace(location.pathname); });
 
   // ——— Прокрутка: белая шапка, текущий раздел в меню, кнопка «наверх»
+  const langs = $$('[data-lang]');
   const links = [...nav.children].map(a => [a, $(a.hash)]);
   const up = $('#up'), contact = $('#contact');
   const update = () => {
@@ -45,6 +21,7 @@
     const end = scrollY > 8 && innerHeight + scrollY >= root.scrollHeight - 2;
     const now = end ? links.at(-1) : links.findLast(([, part]) => part.getBoundingClientRect().top < innerHeight * .4);
     for (const link of links) link[0].ariaCurrent = link === now ? 'true' : null;
+    for (const a of langs) a.hash = now ? now[0].hash : ''; // другой язык откроется на том же разделе
     up.classList.toggle('on', scrollY > innerHeight * .6);
     up.classList.toggle('deep', contact.getBoundingClientRect().top < up.getBoundingClientRect().top + up.offsetHeight / 2);
   };
@@ -71,17 +48,15 @@
   // ——— Копирование адреса
   const mail = $('#mail'), button = $('#copy');
   let timer;
+  button.dataset.label = button.textContent;
   button.addEventListener('click', async () => {
     let done = 'copied';
     try { await navigator.clipboard.writeText(mail.textContent); }
     catch { done = 'select'; getSelection().selectAllChildren(mail); }
-    button.textContent = t[done];
+    button.textContent = button.dataset[done];
     clearTimeout(timer);
-    timer = setTimeout(() => { button.textContent = t.copy; }, 2200);
+    timer = setTimeout(() => { button.textContent = button.dataset.label; }, 2200);
   });
 
-  let saved;
-  try { saved = localStorage.getItem('kiro-lang'); } catch {}
-  setLang(saved || 'ar');
   update();
 }

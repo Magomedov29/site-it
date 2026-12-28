@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--head-->
+<meta name="theme-color" content="#29DBD6">
+<link rel="icon" href="favicon.ico?v=3" sizes="48x48">
+<link rel="icon" href="kaf.svg?v=3" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="kaf-180.png?v=3">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<!-- Логотипы заказчика без фона: арабский и латинский. Нужный оставляет build.js, цвет задаёт css (.logo, .mark) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="81.5 168.5 349 175"><g fill-rule="evenodd"><path d="M343.65 168.95L363.45 188.75 332.20 220.00 394.40 220.00A35.8 36 0 0 1 394.40 292.00L212.40 292.00 161.50 342.90 141.95 323.40 201.00 264.35 249.00 264.35 249.00 236.40 276.60 236.40 276.60 264.35 396.50 264.35A8.35 8.375 0 0 0 396.50 247.60L303.85 247.60 284.40 228.20Z"/><path d="M164.60 279.70L101.40 342.90 81.85 323.35 121.30 283.90A34.7 34.7 0 1 1 164.60 279.70ZM132.20 254.85a7.88 7.88 0 1 0 15.76 0a7.88 7.88 0 1 0 -15.76 0Z"/><path d="M245.90 304.20A13.75 13.75 0 1 0 245.90 324.90A16.85 16.85 0 0 1 245.90 304.20Z"/><path d="M245.30 314.55a13.9 13.9 0 1 0 27.8 0a13.9 13.9 0 1 0 -27.8 0Z"/></g></symbol><symbol id="logo-latin" viewBox="0 -.1 294.3 100.4"><path fill-rule="evenodd" d="M0 1.85H16.24V47.6L49.64 1.85H68.84L38.04 43.3 72.22 98.27H52.62L27.82 56.6 16.24 71.45V98.27H0ZM85.61 1.85H101.85V98.27H85.61ZM121.79 1.85H149.59C169.2 1.85 182.44 12.74 182.44 31.51C182.44 44.14 176.33 54.14 164.05 58.85L184.62 98.27H166.83L147.7 61.4H138.04V98.27H121.79ZM138.04 16.1V47.6H147.81C159.26 47.6 166.17 43.7 166.17 31.85C166.17 20 159.26 16.1 147.81 16.1ZM245.06 -0.03C272.88 -0.03 294.22 21.67 294.22 50.08C294.22 78.48 272.88 100.18 245.06 100.18C217.23 100.18 195.9 78.48 195.9 50.08C195.9 21.67 217.23 -0.03 245.06 -0.03ZM245.07 14.39C226.13 14.39 212.94 30.06 212.94 50.08C212.94 70.09 226.13 85.77 245.07 85.77C264.01 85.77 277.2 70.09 277.2 50.08C277.2 30.06 264.01 14.39 245.07 14.39Z"/></symbol></svg>
+
+<header>
+  <a class="logo" href="#top" aria-label="كيرو kiro"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+  <nav id="nav" data-t-label="nav" aria-label="أقسام الموقع">
+    <a href="#services" data-t="navServices">الخدمات</a>
+    <a href="#cases" data-t="navCases">نماذج</a>
+    <a href="#approach" data-t="navApproach">النهج</a>
+    <a href="#contact" data-t="navContact">تواصل</a>
+  </nav>
+  <div class="lang" role="group" data-t-label="lang" aria-label="اللغة">
+    <a data-lang="ar" lang="ar" aria-label="العربية">عربي</a>
+    <a data-lang="en" lang="en" aria-label="English">EN</a>
+    <a data-lang="ru" lang="ru" aria-label="Русский">RU</a>
+  </div>
+  <button class="menu" type="button" id="menu" data-t-label="menu" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1 data-t="h1">نبني المواقع والتطبيقات، ونؤتمت الأعمال.</h1>
+    <div class="lead">
+      <p data-t="lead">كيرو شركة تقنية تخدم الأعمال في السعودية. النظام يعالج الطلبات والفواتير والتقارير، ومساعد الذكاء الاصطناعي يردّ على عملائك. ونبقى معك بعد الإطلاق.</p>
+      <a class="btn" href="#contact" data-t="cta">حدّثنا عن مشروعك</a>
+    </div>
+  </section>
+
+  <section class="block" id="services" aria-labelledby="services-h">
+    <div class="intro"><h2 id="services-h" data-t="servicesH">خدماتنا</h2></div>
+    <ul class="rows">
+      <li>
+        <h3 data-t="s1">مواقع ومتاجر</h3>
+        <p data-t="s1p">نصمّم المواقع والمتاجر الإلكترونية من أول رسم إلى آخر سطر شيفرة، وفريق واحد مسؤول عن المنتج كلّه.</p>
+        <ul data-t="s1l"><li>مواقع للشركات</li><li>متاجر إلكترونية</li><li>بوابات للعملاء</li><li>ربط الدفع والشحن</li></ul>
+      </li>
+      <li>
+        <h3 data-t="s8">تطبيقات الجوال</h3>
+        <p data-t="s8p">نطوّر تطبيق جوال واحدًا يعمل على آيفون وأندرويد، من تصميم أول شاشة حتى نشره في المتاجر.</p>
+        <ul data-t="s8l"><li>آيفون وأندرويد</li><li>تصميم الشاشات</li><li>لوحة إدارة</li><li>النشر في المتاجر</li></ul>
+      </li>
+      <li>
+        <h3 data-t="s2">مساعدون بالذكاء الاصطناعي</h3>
+        <p data-t="s2p">شات بوت ذكي يعرف وثائق شركتك ويجيب بلغة عميلك، ويحوّل المحادثة إلى موظف حين يلزم.</p>
+        <ul data-t="s2l"><li>الردّ على العملاء في الموقع وواتساب</li><li>إجابات من وثائق الشركة</li><li>مساعد داخلي للموظفين</li><li>تلخيص العقود والتقارير</li></ul>
+      </li>
+      <li>
+        <h3 data-t="s3">أتمتة الأعمال</h3>
+        <p data-t="s3p">نؤتمت ما يتكرّر كل يوم في شركتك، ويبقى القرار لك.</p>
+        <ul data-t="s3l"><li>معالجة الطلبات والفواتير</li><li>ربط المبيعات والبريد والجداول</li><li>تقارير تصل في موعدها</li><li>نقل البيانات بين الأنظمة</li></ul>
+      </li>
+      <li>
+        <h3 data-t="s4">بيانات وتقارير</h3>
+        <p data-t="s4p">نجمع بياناتك المتفرّقة في مصدر واحد، ونبني فوقه ما يساعدك على القرار.</p>
+        <ul data-t="s4l"><li>لوحات مؤشرات الأداء</li><li>تحليل المبيعات والعملاء</li><li>توقّعات الطلب</li><li>تنظيف البيانات وتوحيدها</li></ul>
+      </li>
+      <li>
+        <h3 data-t="s5">تصميم ومحتوى</h3>
+        <p data-t="s5p">في الخط العربي يُقاس الحرف بالنقاط. وبالدقّة نفسها نقيس كل شاشة وكل جملة.</p>
+        <ul data-t="s5l"><li>الشعار والهوية</li><li>تصميم واجهات المستخدم</li><li>العروض التقديمية</li><li>النصوص والترجمة</li></ul>
+      </li>
+      <li>
+        <h3 data-t="s6">بنية سحابية</h3>
+        <p data-t="s6p">خوادم سحابية تكبر مع الطلب وتصغر معه. إن تعطّل جزء، يستمرّ الباقي في العمل.</p>
+        <ul data-t="s6l"><li>إطلاق الأنظمة على السحابة</li><li>نقل الأنظمة الحالية</li><li>نسخ احتياطي واستعادة</li><li>متابعة الأداء والتكلفة</li></ul>
+      </li>
+      <li>
+        <h3 data-t="s7">أمن المعلومات</h3>
+        <p data-t="s7p">الأمن السيبراني جزء من التصميم، لا طبقة تُضاف لاحقًا.</p>
+        <ul data-t="s7l"><li>مراجعة الشيفرة</li><li>كشف الثغرات وسدّها</li><li>ضبط الصلاحيات</li><li>حماية بيانات العملاء</li></ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="block cases" id="cases" aria-labelledby="cases-h">
+    <div class="intro">
+      <h2 id="cases-h" data-t="casesH">نماذج تجريبية</h2>
+      <p data-t="casesP">مشاريع صمّمناها لنريك ما يمكن بناؤه. الشركات والأرقام فيها افتراضية.</p>
+    </div>
+    <figure class="wide">
+      <div class="field shop">
+        <div class="screen">
+          <svg class="bag" viewBox="0 0 220 300" aria-hidden="true">
+            <defs><linearGradient id="bag-g" x1="0" x2="1"><stop stop-color="#0d444a"/><stop offset=".3" stop-color="#0a363b"/><stop offset="1" stop-color="#042024"/></linearGradient></defs>
+            <ellipse cx="116" cy="284" rx="92" ry="9" fill="#5fb4b9"/>
+            <path d="M34 26h152l8 238q1 18-17 18H43q-18 0-17-18z" fill="url(#bag-g)"/>
+            <path d="M34 26h152l1 26H33z" fill="#125158"/><path d="M33 52h154" stroke="#042024" stroke-width="2"/>
+            <path d="M46 60 40 268" stroke="#2b7a82" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+            <circle cx="110" cy="80" r="7" fill="#042024"/><circle cx="110" cy="80" r="2.5" fill="#2b7a82"/>
+            <rect x="60" y="112" width="100" height="126" rx="4" fill="#85ced1"/>
+            <g transform="translate(110 166) rotate(28)"><ellipse rx="22" ry="32" fill="#06292d"/><path d="M0-31q-13 16 0 31t0 31" fill="none" stroke="#85ced1" stroke-width="4"/></g>
+            <path d="M84 217h52" stroke="#06292d" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <div class="buy">
+            <strong data-t="m1">إثيوبيا يرغاتشيف</strong>
+            <span data-t="m1n">ياسمين، برغموت، عسل</span>
+            <div class="sizes"><span class="on" data-t="m1a">250 غ</span><span data-t="m1b">500 غ</span><span data-t="m1c">1 كغ</span></div>
+            <div class="pay"><b data-t="m1s">68 ر.س</b><span class="btn" data-t="m1o">أضف إلى السلة</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption><h3 data-t="c1">متجر لمحمصة قهوة</h3><p data-t="c1p">يختار الزبون البنّ والوزن ويدفع من شاشة واحدة، ويصل الطلب إلى المحمصة مباشرة.</p></figcaption>
+    </figure>
+    <figure>
+      <div class="field chat">
+        <p class="me" data-t="q1">أريد موعدًا يوم الأحد مساءً</p>
+        <p data-t="q2">الأحد متاح 5:30 أو 7:00. أيّهما يناسبك؟</p>
+        <p class="me" data-t="q3">7:00 مناسب</p>
+        <p data-t="q4">تم الحجز. سأذكّرك قبل الموعد بيوم.</p>
+      </div>
+      <figcaption><h3 data-t="c2">مساعد حجز لعيادة أسنان</h3><p data-t="c2p">يردّ على المرضى في أي ساعة، ويحجز الموعد في جدول العيادة.</p></figcaption>
+    </figure>
+    <figure>
+      <div class="field board"><div class="screen">
+        <div class="kpi">
+          <div><b>248</b><span data-t="d0">طلبات اليوم</span></div>
+          <div><b>93%</b><span data-t="d1">في الموعد</span></div>
+        </div>
+        <div class="bars">
+          <div><span data-t="z1">العليا</span><i style="--w:100%"></i><b>96</b></div>
+          <div><span data-t="z2">الملز</span><i style="--w:88%"></i><b>84</b></div>
+          <div><span data-t="z3">النخيل</span><i style="--w:71%"></i><b>68</b></div>
+        </div>
+      </div></div>
+      <figcaption><h3 data-t="c3">لوحة متابعة لشركة توصيل</h3><p data-t="c3p">يرى المدير حال التوصيل اليوم في نظرة واحدة، بدل خمسة جداول.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="block approach" id="approach" aria-labelledby="approach-h">
+    <h2 id="approach-h" data-t="approachH">كيف نعمل</h2>
+    <div class="terms">
+      <div class="term"><h3 data-t="a4">نتحمّل مسؤولية النتيجة.</h3><p data-t="a4p">نراجع كل تفصيل قبل التسليم. أنت تتفرّغ لعملك، ونحن نتولّى المشروع.</p></div>
+      <div class="term"><h3 data-t="a1">الشيفرة ملكك.</h3><p data-t="a1p">عند التسليم تستلم المستودع والتوثيق وكلّ الحسابات، ويمكن لأي فريق آخر أن يكمل بعدنا.</p></div>
+      <div class="term"><h3 data-t="a2">من يخطّط هو من يبني.</h3><p data-t="a2p">تتحدّث مباشرة مع الفريق الذي يبني نظامك، فلا يضيع شيء في الطريق.</p></div>
+      <div class="term"><h3 data-t="a3">نبقى بعد الإطلاق.</h3><p data-t="a3p">نراقب النظام ونصلحه ونطوّره ما دمت تحتاج إلينا.</p></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h" data-t="contactH">لنتحدّث عن مشروعك</h2>
+    <p data-t="contactP">اكتب لنا ما تحتاج إليه، وسيتواصل معك مدير المشاريع لمناقشة التفاصيل.</p>
+    <a class="mail" id="mail" dir="ltr" href="mailto:hello@kiro.example">hello@kiro.example</a>
+    <button class="btn" type="button" id="copy" data-t="copy" data-copied="تم النسخ" data-select="حدّده وانسخه">انسخ العنوان</button>
+  </section>
+
+  <button class="up" type="button" id="up" data-t-label="up" aria-label="إلى الأعلى">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5v-15M5.5 11 12 4.5 18.5 11"/></svg>
+  </button>
+</main>
+
+<footer>
+  <svg class="mark" role="img" aria-label="كيرو kiro"><use href="#logo"/></svg>
+  <span data-t="foot">© 2026 كيرو</span>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
