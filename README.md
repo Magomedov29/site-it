@@ -14,8 +14,8 @@ Aqua Splash: `#85CED1`, тёмный: `#06292D`. Шрифты Kufam, Readex Pro 
 
 ## Демо
 
-Адрес: https://kiro-tech-demo.netlify.app (проект Netlify `kiro-tech-demo`). Демо закрыто от поисковиков.
+Адрес: https://magomedov29.github.io/site-it/ (GitHub Pages, ветка `main`, корень). Обновляется само после каждого push. От поисковиков закрыто строкой `noindex` в `index.html`: перед запуском боевого сайта её нужно удалить.
 
-`demo/build.sh` собирает его в `dist/`: сайт, `demo/_headers` с noindex и `demo/extra.css` с отступом под плашку Netlify. Для боевого сайта папки `demo/` и `tools/` не нужны.
+Прежнее демо: https://kiro-tech-demo.netlify.app. `demo/build.sh` собирает его в `dist/`. Для боевого сайта папки `demo/` и `tools/` не нужны.
 
 `node tools/check.js <адрес>` проверяет сайт на шести размерах экрана (нужен Playwright).
