@@ -35,13 +35,15 @@ header.solid, header.open { background: var(--white); border-color: var(--line) 
 :is(.solid, .open) .logo svg { fill: var(--ink) }
 nav { display: flex; gap: clamp(18px, 2.2vw, 36px); margin-inline: auto }
 .lang { display: flex; gap: 14px }
-header :is(nav a, .lang button) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 28px; font-size: 16px; text-underline-offset: 7px; text-decoration: underline 1.5px transparent; transition: text-decoration-color .2s }
-header nav a:hover { text-decoration-color: currentColor }
+header :is(nav a, .lang button) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 28px; font-size: 16px; text-decoration: none; transition: color .25s }
 /* выбранный язык: белый на цвете, на белой шапке тёмный среди серых */
-header .lang button { text-decoration: none; transition: color .25s }
-header .lang :is(button:hover, [aria-pressed=true]) { color: var(--white) }
-header:is(.solid, .open) .lang button { color: #6b8286 }
-header:is(.solid, .open) .lang :is(button:hover, [aria-pressed=true]) { color: var(--ink) }
+header :is([aria-current], [aria-pressed=true]) { color: var(--white) }
+header:is(.solid, .open) :is(nav a, .lang button) { color: #6b8286 }
+header:is(.solid, .open) :is(nav [aria-current], .lang [aria-pressed=true]) { color: var(--ink) }
+@media (hover: hover) {
+  header :is(nav a, .lang button):hover { color: var(--white) }
+  header:is(.solid, .open) :is(nav a, .lang button):hover { color: var(--ink) }
+}
 .menu { display: none; place-content: center; gap: 7px; width: 44px; height: 44px; margin-inline-end: -10px }
 .menu i { width: 24px; height: 2px; background: var(--ink); transition: transform .25s }
 .open .menu i:first-child { transform: translateY(4.5px) rotate(45deg) }
@@ -135,7 +137,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
   nav { position: absolute; inset: 72px 0 auto; display: none; flex-direction: column; gap: 0; padding: 8px var(--gutter) 20px; background: var(--white); border-bottom: 1px solid var(--line) }
   .open nav { display: flex }
   header .lang ~ .menu { flex: none }
-  header nav#nav a { justify-content: start; min-height: 54px; font-size: 20px }
+  header nav#nav a { justify-content: start; min-height: 54px; font-size: 20px; color: var(--ink) }
   .intro, .rows > li, .cases, .terms { grid-template-columns: minmax(0, 1fr) }
   .field { min-height: 380px }
   .wide .field { padding: 20px }

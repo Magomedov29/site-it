@@ -25,6 +25,16 @@
   // ——— Шапка: белая после начала прокрутки, на телефоне раскрывается меню
   const head = $('header'), menu = $('#menu');
   const paint = () => head.classList.toggle('solid', scrollY > 8);
+  // в меню выделен раздел, который сейчас на экране
+  const links = [...document.querySelectorAll('#nav a')].map(a => [a, $(a.hash)]);
+  const mark = () => {
+    const end = scrollY > 8 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const now = end ? links.at(-1) : links.findLast(([, part]) => part.getBoundingClientRect().top < innerHeight * .4);
+    for (const [a] of links) a === now?.[0] ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  };
+  mark();
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
   const open = on => { head.classList.toggle('open', on); menu.ariaExpanded = String(on); };
   menu.addEventListener('click', () => open(!head.classList.contains('open')));
   $('#nav').addEventListener('click', e => { if (e.target.closest('a')) open(false); });
