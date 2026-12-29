@@ -30,12 +30,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 header { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; gap: clamp(20px, 3vw, 48px); height: 80px; padding-inline: var(--gutter); background: var(--bright); border-bottom: 1px solid transparent; transition: background .25s, border-color .25s }
 header.solid, header.open { background: var(--white); border-color: var(--line) }
 /* логотип и надпись под ним: оба рисунки одной ширины --w, поэтому края всегда совпадают */
-:is(.logo, .mark) { --w: 100px; flex: none; display: grid; align-content: center; gap: calc(var(--w) * .05); width: var(--w); min-height: 44px; fill: var(--white) }
+:is(.logo, .mark) { --w: 100px; flex: none; display: grid; align-content: center; gap: calc(var(--w) * .042); width: var(--w); min-height: 44px; fill: var(--white) }
 :is(.logo, .mark) svg { display: block; width: 100%; height: calc(var(--w) * .5014); transition: fill .25s }
-:is(.logo, .mark) .sub { height: calc(var(--w) * .0658) }
+:is(.logo, .mark) .sub { height: calc(var(--w) * .0803) }
 [dir=ltr] :is(.logo, .mark) { --w: 80px }
 [dir=ltr] :is(.logo, .mark) svg { height: calc(var(--w) * .3412) }
-[dir=ltr] :is(.logo, .mark) .sub { height: calc(var(--w) * .0991) }
+[dir=ltr] :is(.logo, .mark) .sub { height: calc(var(--w) * .1211) }
 .logo .sub, :is(.solid, .open) .logo svg { fill: var(--ink) }
 nav { display: flex; gap: clamp(18px, 2.2vw, 36px); margin-inline: auto }
 .lang { display: flex; gap: 14px }
