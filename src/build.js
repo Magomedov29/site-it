@@ -83,7 +83,7 @@ for (const lang in dirs) {
     .replace(/<!-- .*? -->\n/gs, '')
     .replace(/ data-t(-label)?="\w+"/g, '')
     .replace(/<a data-lang="(\w+)"/g, (a, l) => `${a} href="${up + dirs[l] || './'}"${l === lang ? ' aria-current="page"' : ''}`)
-    .replace(/(href|src)="(css|js|kaf|favicon)/g, `$1="${up}$2`);
+    .replace(/(href|src)="(css|js|team|kaf|favicon)/g, `$1="${up}$2`);
   write(`${dirs[lang]}index.html`, html.replace('<head>', `<!-- Собрано из src/, править там: node src/build.js -->\n<head>`));
 }
 

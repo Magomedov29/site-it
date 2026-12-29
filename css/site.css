@@ -106,11 +106,16 @@ figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid
 .bars i { height: 14px; width: var(--w); border-radius: 7px; background: var(--aqua) }
 .bars b { font-weight: 600; text-align: end }
 
-.block.approach { scroll-margin-top: -44px; padding-top: var(--gap); background: var(--aqua) }
+:is(.approach, .team).block { scroll-margin-top: -44px; padding-top: var(--gap) }
+.approach { background: var(--aqua) }
 .terms { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 4.4vw, 68px) clamp(28px, 4vw, 72px); margin-top: clamp(32px, 4vw, 60px) }
 .term { padding-top: 22px; border-top: 2px solid var(--ink) }
 .term h3 { font-size: clamp(28px, 2.5vw, 38px) }
 .term p { max-width: 32em; margin-top: 10px }
+
+.team { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(28px, 4vw, 44px) clamp(14px, 1.8vw, 28px) }
+.person img { display: block; width: 100%; height: auto; border-radius: var(--r) }
+.person h3 { margin-top: 18px; font-size: clamp(18px, 1.9vw, 28px) }
 
 .contact, footer { background: var(--ink); color: var(--white) }
 /* ссылка «Контакт» ставит заголовок сразу под шапку, чтобы внизу был виден весь подвал */
@@ -148,6 +153,8 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
   .open nav { display: flex }
   #nav a { justify-content: start; min-height: 54px; font-size: 20px; color: var(--ink) }
   .intro, .rows > li, .cases, .terms { grid-template-columns: minmax(0, 1fr) }
+  .team { grid-template-columns: 1fr 1fr }
+  .team h2 { grid-column: 1 / -1 }
   .field { min-height: 380px }
   .wide .field { padding: 20px }
 }
