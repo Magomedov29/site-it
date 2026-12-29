@@ -36,7 +36,8 @@ header.solid, header.open { background: var(--white); border-color: var(--line) 
 [dir=ltr] :is(.logo, .mark) { --w: 80px }
 [dir=ltr] :is(.logo, .mark) svg { height: calc(var(--w) * .3412) }
 [dir=ltr] :is(.logo, .mark) .sub { height: calc(var(--w) * .1211) }
-.logo .sub, :is(.solid, .open) .logo svg { fill: var(--ink) }
+[dir=ltr] :is(.logo, .mark) .sub { width: 98.5% } /* на волос уже, чтобы S не выходила за круглую O */
+:is(.solid, .open) .logo svg { fill: var(--ink) }
 nav { display: flex; gap: clamp(18px, 2.2vw, 36px); margin-inline: auto }
 .lang { display: flex; gap: 14px }
 header :is(nav a, .lang a) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 28px; font-size: 16px; transition: color .25s }
