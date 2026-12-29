@@ -3,6 +3,7 @@ module.exports = {
   en: {
     title: 'KIRO | Web design, mobile apps and business automation in Saudi Arabia',
     description: 'We design websites and online stores, develop mobile apps and automate business in Saudi Arabia with AI assistants that answer your customers. Tell us about your project.',
+    tag: 'IT SOLUTIONS', // под логотипом: KIRO уже есть в самом логотипе
     nav: 'Site sections',
     navServices: 'Services',
     navCases: 'Cases',
@@ -88,6 +89,7 @@ module.exports = {
   ru: {
     title: 'KIRO | Разработка сайтов и приложений, автоматизация бизнеса',
     description: 'Создаём сайты и интернет-магазины, разрабатываем мобильные приложения, автоматизируем бизнес и внедряем чат-ботов, которые отвечают клиентам. Расскажите о проекте.',
+    tag: 'IT SOLUTIONS', // под логотипом: KIRO уже есть в самом логотипе
     nav: 'Разделы сайта',
     navServices: 'Услуги',
     navCases: 'Кейсы',

@@ -29,9 +29,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* шапка: на первом экране в цвет фона, дальше белая */
 header { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; gap: clamp(20px, 3vw, 48px); height: 72px; padding-inline: var(--gutter); background: var(--bright); border-bottom: 1px solid transparent; transition: background .25s, border-color .25s }
 header.solid, header.open { background: var(--white); border-color: var(--line) }
-.logo { display: flex; align-items: center; min-height: 44px }
-.logo svg { width: 84px; height: 42px; fill: var(--white); transition: fill .25s }
-[dir=ltr] .logo svg { width: 76px }
+.logo { flex: none; display: grid; justify-items: start; align-content: center; gap: 5px; min-height: 44px }
+.logo .tag { font-size: 10.5px; line-height: 1; letter-spacing: .04em }
+.logo svg { width: 76px; height: 36px; fill: var(--white); transition: fill .25s }
+[dir=ltr] .logo svg { width: 80px; height: 27px }
 :is(.solid, .open) .logo svg { fill: var(--ink) }
 nav { display: flex; gap: clamp(18px, 2.2vw, 36px); margin-inline: auto }
 .lang { display: flex; gap: 14px }
@@ -56,7 +57,7 @@ header:is(.solid, .open) :is(nav, .lang) [aria-current] { color: var(--ink) }
 .tag { width: fit-content; font: 600 14px/1.3 Onest, system-ui, sans-serif; letter-spacing: .08em; white-space: nowrap }
 /* название во всю ширину, крупнее заголовка */
 .hero .tag { margin-bottom: clamp(-24px, -1.4vw, -8px); font-size: min(8.4vw, 168px); font-weight: 700; line-height: 1; letter-spacing: -.02em }
-footer .tag { margin-top: 6px; font-weight: 500; color: var(--white) }
+footer .tag { margin-top: 7px; line-height: 1; letter-spacing: .04em; color: var(--white) }
 .lead { display: flex; align-items: end; justify-content: space-between; gap: 28px 48px }
 .lead p { max-width: 34em; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.6 }
 
@@ -132,8 +133,8 @@ figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid
 .contact .btn { background: var(--bright); color: var(--ink) }
 .contact .btn:hover { background: var(--white) }
 footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px var(--gutter) 32px; border-top: 1px solid rgb(255 255 255 / .14); font-size: 15px; color: #a9c3c6 }
-.mark { width: 76px; height: 38px; fill: var(--white) }
-[dir=ltr] .mark { width: 68px }
+.mark { display: block; width: 101px; height: 48px; fill: var(--white) }
+[dir=ltr] .mark { width: 106px; height: 36px }
 
 /* наверх: липнет к низу экрана, в конце страницы остаётся над подвалом */
 .up { position: sticky; z-index: 3; bottom: 20px; display: grid; place-items: center; width: 44px; height: 44px; margin-block: -64px 20px; margin-inline: auto 14px; border-radius: 50%; background: var(--ink); color: var(--white); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .3s, transform .3s, visibility .3s, background .3s, color .3s }
@@ -152,6 +153,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 }
 
 @media (max-width: 860px) {
+  header { gap: 14px }
   .menu { display: grid }
   .lang { margin-inline-start: auto }
   nav { position: absolute; inset: 72px 0 auto; display: none; flex-direction: column; gap: 0; padding: 8px var(--gutter) 20px; background: var(--white); border-bottom: 1px solid var(--line) }
