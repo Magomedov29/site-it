@@ -65,12 +65,12 @@
         vec2 bend = vec2(noise(p + vec2(t, -t * .6)), noise(p + vec2(5.2 - t * .7, 1.3 + t)));
         float f = noise(p * .8 + bend * 2.2 + t * .3) * .7 + noise(p * 1.5 - bend * 1.2) * .3;
         float g = .5 + .5 * sin(f * 6.6 + (p.x + p.y) * .9 - t * 1.5);
-        vec3 deep = vec3(.008, .063, .098), c = deep;
-        c = mix(c, vec3(.012, .17, .36), smoothstep(.10, .42, g)); // глубокая вода
-        c = mix(c, vec3(.03, .47, .50), smoothstep(.36, .64, g));  // бирюза
-        c = mix(c, vec3(.55, .40, .28), smoothstep(.62, .80, g));  // песок
-        c = mix(c, vec3(.02, .20, .30), smoothstep(.78, .90, g));
-        c = mix(c, deep, smoothstep(.86, 1., g));
+        vec3 bright = vec3(41, 219, 214) / 255., c = bright; // главный цвет, #29DBD6
+        c = mix(c, vec3(.03, .69, .72), smoothstep(.10, .44, g)); // глубже
+        c = mix(c, bright, smoothstep(.42, .60, g));
+        c = mix(c, vec3(.71, .96, .94), smoothstep(.58, .78, g)); // светлее
+        c = mix(c, vec3(.42, .89, .87), smoothstep(.76, .88, g));
+        c = mix(c, bright, smoothstep(.86, 1., g));
         gl_FragColor = vec4(c, 1.);
       }`));
     gl.linkProgram(program);

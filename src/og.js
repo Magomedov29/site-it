@@ -11,7 +11,7 @@ const url = process.argv[2];
       const symbols = document.querySelector('#logo').closest('svg'), mark = document.querySelector('.mark');
       const title = document.querySelector('h1'), flow = document.querySelector('.flow'), rtl = document.dir === 'rtl';
       const card = document.createElement('div');
-      card.style.cssText = 'position:relative;overflow:hidden;box-sizing:border-box;height:630px;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between;align-items:start;background:var(--deep);isolation:isolate;color:#fff';
+      card.style.cssText = 'position:relative;overflow:hidden;box-sizing:border-box;height:630px;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between;align-items:start;background:var(--bright);isolation:isolate;color:var(--ink)';
       mark.style.cssText = '--w:220px;position:relative';
       title.style.cssText = `position:relative;width:820px;font:700 72px/1.15 Kufam,Onest;letter-spacing:${rtl ? 0 : '-.03em'}`;
       flow.replaceChildren();
