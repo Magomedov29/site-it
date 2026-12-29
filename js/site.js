@@ -15,7 +15,7 @@
   // ——— Прокрутка: белая шапка, текущий раздел в меню, кнопка «наверх»
   const langs = $$('[data-lang]');
   const links = [...nav.children].map(a => [a, $(a.hash)]);
-  const up = $('#up'), contact = $('#contact');
+  const up = $('#up');
   const update = () => {
     head.classList.toggle('solid', scrollY > 8);
     const end = scrollY > 8 && innerHeight + scrollY >= root.scrollHeight - 2;
@@ -23,7 +23,6 @@
     for (const link of links) link[0].ariaCurrent = link === now ? 'true' : null;
     for (const a of langs) a.hash = now ? now[0].hash : ''; // другой язык откроется на том же разделе
     up.classList.toggle('on', scrollY > innerHeight * .6);
-    up.classList.toggle('deep', contact.getBoundingClientRect().top < up.getBoundingClientRect().top + up.offsetHeight / 2);
   };
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);

@@ -71,6 +71,9 @@ header:is(.solid, .open) :is(nav, .lang) [aria-current] { color: var(--ink) }
 .block h2 { font-size: clamp(42px, 6vw, 92px) }
 .intro p, figcaption p { font-size: 18px; color: var(--quiet); max-width: 32em }
 
+/* от услуг до конца страницы фон главного цвета, серый текст на нём темнее */
+.block:not(.team), .contact, footer { --quiet: #0c4047; background: var(--bright) }
+
 /* услуги: название, описание, состав */
 .rows, .rows ul { margin: 0; padding: 0; list-style: none }
 .rows > li { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr; gap: 14px 3.4vw; align-items: baseline; padding-block: clamp(36px, 3.8vw, 60px); border-top: 2px solid var(--ink) }
@@ -91,7 +94,7 @@ figcaption h3 { font-size: clamp(28px, 2.7vw, 40px) }
 .wide .field { height: auto }
 figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0 }
 .screen { width: 100%; background: var(--white); border-radius: var(--r) }
-.shop { background: var(--aqua) }
+.shop, .board { background: #dcf1f2 }
 .shop .screen { display: grid; grid-template-columns: 1fr 1fr; max-width: 900px; overflow: hidden }
 .bag { width: 100%; height: clamp(260px, 30vw, 400px); padding: 28px; background: #c4e8e9 }
 .buy { display: grid; align-content: center; gap: 10px; padding: clamp(22px, 3.4vw, 48px); color: var(--quiet) }
@@ -105,7 +108,6 @@ figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid
 .chat { background: var(--ink); align-content: center; justify-items: start; gap: 14px }
 .chat p { max-width: 82%; padding: 13px 20px; border-radius: 22px; border-end-start-radius: 6px; background: #154047; color: var(--white); font-size: 17px }
 .chat .me { justify-self: end; border-radius: 22px; border-end-end-radius: 6px; background: var(--aqua); color: var(--ink) }
-.board { background: #dcf1f2 }
 .board .screen { padding: clamp(22px, 2.8vw, 40px) }
 .kpi { display: grid; grid-template-columns: 1fr 1fr; gap: 20px }
 .kpi div { display: grid; color: var(--quiet); font-size: 16px }
@@ -115,8 +117,8 @@ figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid
 .bars i { height: 14px; width: var(--w); border-radius: 7px; background: var(--aqua) }
 .bars b { font-weight: 600; text-align: end }
 
-:is(.approach, .team).block { scroll-margin-top: -44px; padding-top: var(--gap) }
-.approach { background: var(--aqua) }
+:is(.team, .team + .block) { scroll-margin-top: -44px; padding-top: var(--gap) }
+.approach { padding-bottom: 0 }
 .terms { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 4.4vw, 68px) clamp(28px, 4vw, 72px); margin-top: clamp(32px, 4vw, 60px) }
 .term { padding-top: 22px; border-top: 2px solid var(--ink) }
 .term h3 { font-size: clamp(28px, 2.5vw, 38px) }
@@ -127,25 +129,20 @@ figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid
 .person h3 { margin-top: 18px; font-size: clamp(24px, 2.3vw, 34px) }
 .person p { margin-top: 4px; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.45; color: var(--quiet) }
 
-.contact, footer { background: var(--ink); color: var(--white) }
 /* ссылка «Контакт» ставит заголовок сразу под шапку, чтобы внизу был виден весь подвал */
 .contact { --pad: var(--gap); scroll-margin-top: calc(-40px - var(--pad)); padding: var(--pad) var(--gutter); display: flex; flex-direction: column; align-items: start }
 .contact h2 { font-size: clamp(40px, 6vw, 92px) }
-.contact p { margin-top: 12px; font-size: 18px; color: #a9c3c6 }
-.mail { margin-block: clamp(40px, 5vw, 76px) 28px; font: 500 clamp(26px, 4.6vw, 72px)/1.15 Onest, system-ui, sans-serif; letter-spacing: -.03em; color: var(--bright); white-space: nowrap; transition: color .2s }
+.contact p { margin-top: 12px; font-size: 18px; color: var(--quiet) }
+.mail { margin-block: clamp(40px, 5vw, 76px) 28px; font: 500 clamp(26px, 4.6vw, 72px)/1.15 Onest, system-ui, sans-serif; letter-spacing: -.03em; white-space: nowrap; transition: color .2s }
 .mail:hover { color: var(--white) }
-.contact .btn { background: var(--bright); color: var(--ink) }
-.contact .btn:hover { background: var(--white) }
 .mark { --w: 120px }
 [dir=ltr] .mark { --w: 106px }
-footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px var(--gutter) 32px; border-top: 1px solid rgb(255 255 255 / .14); font-size: 15px; color: #a9c3c6 }
+footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px var(--gutter) 32px; border-top: 1px solid var(--line); font-size: 15px; color: var(--quiet) }
 
 /* наверх: липнет к низу экрана, в конце страницы остаётся над подвалом */
-.up { position: sticky; z-index: 3; bottom: 20px; display: grid; place-items: center; width: 44px; height: 44px; margin-block: -64px 20px; margin-inline: auto 14px; border-radius: 50%; background: var(--ink); color: var(--white); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .3s, transform .3s, visibility .3s, background .3s, color .3s }
+.up { position: sticky; z-index: 3; bottom: 20px; display: grid; place-items: center; width: 44px; height: 44px; margin-block: -64px 20px; margin-inline: auto 14px; border-radius: 50%; background: var(--ink); color: var(--white); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .3s, transform .3s, visibility .3s }
 .up.on { opacity: 1; visibility: visible; transform: none }
-.up.deep { background: var(--bright); color: var(--ink) }
-.up:focus-visible { border-radius: 50%; outline-color: var(--bright) }
-.up.deep:focus-visible { outline-color: var(--white) }
+.up:focus-visible { border-radius: 50%; outline-color: var(--ink) }
 .up svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s }
 .up:hover svg { transform: translateY(-3px) }
 
