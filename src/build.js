@@ -84,7 +84,7 @@ for (const lang in dirs) {
     .replace(/<!-- .*? -->\n/gs, '')
     .replace(/ data-t(-label)?="\w+"/g, '')
     .replace(/<a data-lang="(\w+)"/g, (a, l) => `${a} href="${up + dirs[l] || './'}"${l === lang ? ' aria-current="page"' : ''}`)
-    .replace(/"((css|js)\/[\w.]+)"/g, (_, file) => `"${file}?v=${version(file)}"`) // после правки телефон возьмёт новый файл, а не старый из памяти
+    .replace(/"((css|js|team)\/[\w.]+)"/g, (_, file) => `"${file}?v=${version(file)}"`) // после правки телефон возьмёт новый файл, а не старый из памяти
     .replace(/(href|src)="(css|js|team|img|kaf|favicon)/g, `$1="${up}$2`);
   write(`${dirs[lang]}index.html`, html.replace('<head>', `<!-- Собрано из src/, править там: node src/build.js -->\n<head>`));
 }
