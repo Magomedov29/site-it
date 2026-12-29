@@ -115,7 +115,8 @@ figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid
 
 .team { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(28px, 4vw, 44px) clamp(14px, 1.8vw, 28px) }
 .person img { display: block; width: 100%; height: auto; border-radius: var(--r) }
-.person h3 { margin-top: 18px; font-size: clamp(18px, 1.9vw, 28px) }
+.person h3 { margin-top: 18px; font-size: clamp(24px, 2.3vw, 34px) }
+.person p { margin-top: 4px; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.45; color: var(--quiet) }
 
 .contact, footer { background: var(--ink); color: var(--white) }
 /* ссылка «Контакт» ставит заголовок сразу под шапку, чтобы внизу был виден весь подвал */
