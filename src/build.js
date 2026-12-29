@@ -21,6 +21,7 @@ const fonts = {
 };
 const services = ['s1', 's8', 's2', 's3', 's4', 's5', 's6', 's7'];
 
+const version = file => require('crypto').createHash('md5').update(fs.readFileSync(path.join(root, file))).digest('hex').slice(0, 8);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const write = (file, text) => { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), text); };
 const alternates = [...Object.entries(dirs), ['x-default', dirs.en]];
@@ -76,13 +77,14 @@ for (const lang in dirs) {
       .replace(/(data-t="(\w+)"[^>]*>)[^<]+</g, (_, open, key) => `${open}${esc(get(key))}<`)
       .replace(/data-t-label="(\w+)" aria-label="[^"]*"/g, (_, key) => `aria-label="${esc(get(key))}"`)
       .replace(/data-(copied|select)="[^"]*"/g, (_, key) => `data-${key}="${esc(get(key))}"`)
-      .replace(/<symbol id="logo" .*?<\/symbol>/s, '').replace('id="logo-latin"', 'id="logo"');
-  } else html = html.replace(/<symbol id="logo-latin" .*?<\/symbol>/s, '');
+      .replace(/<symbol id="(logo|tag)" .*?<\/symbol>/gs, '').replace(/id="(logo|tag)-latin"/g, 'id="$1"');
+  } else html = html.replace(/<symbol id="(logo|tag)-latin" .*?<\/symbol>/gs, '');
   html = html
     .replace('<!--head-->', () => head(lang, up))
     .replace(/<!-- .*? -->\n/gs, '')
     .replace(/ data-t(-label)?="\w+"/g, '')
     .replace(/<a data-lang="(\w+)"/g, (a, l) => `${a} href="${up + dirs[l] || './'}"${l === lang ? ' aria-current="page"' : ''}`)
+    .replace(/"((css|js)\/[\w.]+)"/g, (_, file) => `"${file}?v=${version(file)}"`) // после правки телефон возьмёт новый файл, а не старый из памяти
     .replace(/(href|src)="(css|js|team|kaf|favicon)/g, `$1="${up}$2`);
   write(`${dirs[lang]}index.html`, html.replace('<head>', `<!-- Собрано из src/, править там: node src/build.js -->\n<head>`));
 }
