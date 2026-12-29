@@ -15,7 +15,7 @@ const texts = {
 const dirs = { ar: '', en: 'en/', ru: 'ru/' };
 const locales = { ar: 'ar_SA', en: 'en_US', ru: 'ru_RU' };
 const fonts = {
-  ar: ['kufam-arabic', 'readex-pro-arabic'],
+  ar: ['kufam-arabic', 'readex-pro-arabic', 'onest-latin'],
   en: ['onest-latin'],
   ru: ['onest-cyrillic', 'onest-latin'],
 };
@@ -34,7 +34,7 @@ const head = (lang, up) => {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Organization', '@id': `${site}#company`, name: 'KIRO', alternateName: 'كيرو', url: site, logo: `${site}kaf-180.png`,
+        '@type': 'Organization', '@id': `${site}#company`, name: 'KIRO', alternateName: ['كيرو', 'KIRO - IT Solutions'], url: site, logo: `${site}kaf-180.png`,
         description: t.description, areaServed: { '@type': 'Country', name: 'Saudi Arabia' },
         hasOfferCatalog: {
           '@type': 'OfferCatalog', name: t.servicesH,
@@ -51,7 +51,7 @@ const head = (lang, up) => {
     `<link rel="canonical" href="${url}">`,
     ...alternates.map(([l, dir]) => `<link rel="alternate" hreflang="${l}" href="${site}${dir}">`),
     '<meta property="og:type" content="website">',
-    '<meta property="og:site_name" content="KIRO">',
+    '<meta property="og:site_name" content="KIRO - IT Solutions">',
     `<meta property="og:locale" content="${locales[lang]}">`,
     `<meta property="og:title" content="${esc(t.title)}">`,
     `<meta property="og:description" content="${esc(t.description)}">`,

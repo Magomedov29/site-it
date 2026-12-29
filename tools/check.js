@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const url = process.argv[2];
 const pages = { ar: '', en: 'en/', ru: 'ru/' };
 const proxy = url.startsWith('https') && process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined;
-const sizes = [[1920, 950], [1920, 721], [1440, 900], [1366, 610], [1280, 640], [1000, 800], [820, 1100], [390, 844], [390, 660], [360, 640]];
+const sizes = [[1920, 950], [1920, 721], [1920, 761], [1440, 900], [1366, 610], [1280, 640], [1000, 800], [820, 1100], [390, 844], [390, 660], [360, 640]];
 
 const check = async (browser, [width, height]) => {
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce', hasTouch: width < 500 });

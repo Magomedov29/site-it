@@ -37,7 +37,7 @@
         target.classList.toggle('over', !isIntersecting && boundingClientRect.top < innerHeight / 2);
       }
     }, { root: document, rootMargin: '-130px 0px -8%' });
-    for (const e of $$('.hero h1, .lead > *, .block h2, .intro p, .rows > li > *, .field, figcaption, .term, .person, .contact > *')) {
+    for (const e of $$('.hero h1, .hero .tag, .lead > *, .block h2, .intro p, .rows > li > *, .field, figcaption, .term, .person, .contact > *')) {
       const place = [...e.parentElement.children].indexOf(e);
       e.style.setProperty('--wait', `${e.closest('.rows, .terms, .team') ? place % 3 * 90 : 0}ms`); // соседи идут друг за другом
       e.classList.add('reveal');
