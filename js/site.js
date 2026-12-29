@@ -45,6 +45,71 @@
     }
   }
 
+  // ——— Живой градиент первого экрана: считается в маленьком размере и растягивается, поэтому размытый и лёгкий
+  const canvas = $('#flow'), gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+  if (gl) {
+    const shader = (type, source) => { const s = gl.createShader(type); gl.shaderSource(s, source); gl.compileShader(s); return s; };
+    const program = gl.createProgram();
+    gl.attachShader(program, shader(gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }'));
+    gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `
+      precision highp float;
+      uniform vec2 size; uniform float time;
+      float hash(vec2 p) { p = fract(p * vec2(.1031, .1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+      float noise(vec2 p) {
+        vec2 i = floor(p), f = fract(p); f = f * f * f * (f * (f * 6. - 15.) + 10.);
+        return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
+      }
+      void main() {
+        vec2 p = (gl_FragCoord.xy - size * .5) / sqrt(size.x * size.y) * 1.15 + vec2(47.7, 81.09);
+        float t = 1.1 + .7 * sin(time * .07 - .9); // туда и обратно, поэтому рисунок всегда удачный
+        vec2 bend = vec2(noise(p + vec2(t, -t * .6)), noise(p + vec2(5.2 - t * .7, 1.3 + t)));
+        float f = noise(p * .8 + bend * 2.2 + t * .3) * .7 + noise(p * 1.5 - bend * 1.2) * .3;
+        float g = .5 + .5 * sin(f * 6.6 + (p.x + p.y) * .9 - t * 1.5);
+        vec3 deep = vec3(.008, .063, .098), c = deep;
+        c = mix(c, vec3(.012, .17, .36), smoothstep(.10, .42, g)); // глубокая вода
+        c = mix(c, vec3(.03, .47, .50), smoothstep(.36, .64, g));  // бирюза
+        c = mix(c, vec3(.55, .40, .28), smoothstep(.62, .80, g));  // песок
+        c = mix(c, vec3(.02, .20, .30), smoothstep(.78, .90, g));
+        c = mix(c, deep, smoothstep(.86, 1., g));
+        gl_FragColor = vec4(c, 1.);
+      }`));
+    gl.linkProgram(program);
+    if (gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      gl.useProgram(program);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const corner = gl.getAttribLocation(program, 'a');
+      gl.enableVertexAttribArray(corner);
+      gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
+      const size = gl.getUniformLocation(program, 'size'), time = gl.getUniformLocation(program, 'time');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let seen = false, last = -99, clock = 0;
+      const draw = now => {
+        if (now - last > 32) { // не чаще 30 кадров в секунду
+          clock += Math.min(now - last, 60) / 1000;
+          last = now;
+          gl.uniform1f(time, clock);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        }
+        if (seen && !still) requestAnimationFrame(draw);
+      };
+      const fit = () => {
+        canvas.width = Math.ceil(canvas.clientWidth / 5);
+        canvas.height = Math.ceil(canvas.clientHeight / 5);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(size, canvas.width, canvas.height);
+        last = -99;
+        if (still || !seen) draw(performance.now());
+      };
+      new ResizeObserver(fit).observe(canvas);
+      new IntersectionObserver(([{ isIntersecting }]) => { // вне экрана не считаем
+        if (isIntersecting && !seen) requestAnimationFrame(draw);
+        seen = isIntersecting;
+      }).observe(canvas);
+      canvas.addEventListener('webglcontextlost', () => canvas.remove());
+    } else canvas.remove();
+  } else canvas.remove();
+
   // ——— Копирование адреса
   const mail = $('#mail'), button = $('#copy');
   let timer;
