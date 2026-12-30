@@ -71,18 +71,19 @@ header:is(.solid, .open) :is(nav, .lang) [aria-current] { color: var(--ink) }
 .block h2 { font-size: clamp(42px, 6vw, 92px) }
 .intro p, figcaption p { font-size: 18px; color: var(--quiet); max-width: 32em }
 
-/* от услуг до контакта фон главного цвета, серый текст на нём темнее */
-.block:not(.team) { --quiet: #0c4047; background: var(--bright) }
+/* от услуг до контакта фон главного цвета и белый текст; мелкий чуть плотнее, чтобы читался. Внутри белых карточек текст тёмный */
+.block:not(.team) { --quiet: var(--white); background: var(--bright); color: var(--white); font-weight: 500 }
+.block .screen { --quiet: #48656a; color: var(--ink); font-weight: 400 }
 
 /* услуги: название, описание, состав */
 .rows, .rows ul { margin: 0; padding: 0; list-style: none }
-.rows > li { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr; gap: 14px 3.4vw; align-items: baseline; padding-block: clamp(36px, 3.8vw, 60px); border-top: 2px solid var(--ink) }
+.rows > li { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr; gap: 14px 3.4vw; align-items: baseline; padding-block: clamp(36px, 3.8vw, 60px); border-top: 2px solid }
 /* название должно читаться раньше всего остального */
 .rows h3 { font-size: clamp(32px, 3.7vw, 56px) }
 .rows p { max-width: 30em; font-size: 17px; font-weight: 600 }
 .rows ul { display: grid; gap: 8px; color: var(--quiet); font-size: 17px; line-height: 1.45 }
 .rows ul li { position: relative; padding-inline-start: 28px }
-.rows ul li::before { content: ""; position: absolute; inset-inline-start: 0; top: .725em; width: 16px; height: 1px; background: currentColor; opacity: .65 }
+.rows ul li::before { content: ""; position: absolute; inset-inline-start: 0; top: .725em; width: 16px; height: 1px; background: currentColor }
 
 .cases { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(44px, 5vw, 76px) clamp(16px, 1.8vw, 28px) }
 .cases .intro { margin-bottom: 0 }
@@ -119,7 +120,7 @@ figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid
 
 :is(.team, .team + .block) { scroll-margin-top: -44px; padding-top: var(--gap) }
 .terms { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 4.4vw, 68px) clamp(28px, 4vw, 72px); margin-top: clamp(32px, 4vw, 60px) }
-.term { padding-top: 22px; border-top: 2px solid var(--ink) }
+.term { padding-top: 22px; border-top: 2px solid }
 .term h3 { font-size: clamp(28px, 2.5vw, 38px) }
 .term p { max-width: 32em; margin-top: 10px }
 

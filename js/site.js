@@ -12,6 +12,14 @@
   // ——— Логотип загружает страницу заново, с самого верха
   $('.logo').addEventListener('click', e => { e.preventDefault(); location.replace(location.pathname); });
 
+  // ——— Обновление страницы всегда начинается с верха. Метка раздела (#contact) после перехода
+  // убирается из адреса: иначе Safari при обновлении снова прокручивает к этому разделу
+  const clean = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
+  history.scrollRestoration = 'manual';
+  if (performance.getEntriesByType('navigation')[0]?.type === 'reload') { clean(); scrollTo({ top: 0, behavior: 'instant' }); }
+  addEventListener('hashchange', clean);
+  addEventListener('load', () => setTimeout(clean));
+
   // ——— Прокрутка: белая шапка, текущий раздел в меню, кнопка «наверх»
   const langs = $$('[data-lang]');
   const links = [...nav.children].map(a => [a, $(a.hash)]);
