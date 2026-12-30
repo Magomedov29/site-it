@@ -71,9 +71,9 @@ header:is(.solid, .open) :is(nav, .lang) [aria-current] { color: var(--ink) }
 .block h2 { font-size: clamp(42px, 6vw, 92px) }
 .intro p, figcaption p { font-size: 18px; color: var(--quiet); max-width: 32em }
 
-/* от услуг до контакта фон главного цвета и белый текст; мелкий чуть плотнее, чтобы читался. Внутри белых карточек текст тёмный */
-.block:not(.team) { --quiet: var(--white); background: var(--bright); color: var(--white); font-weight: 500 }
-.block .screen { --quiet: #48656a; color: var(--ink); font-weight: 400 }
+/* от услуг до контакта фон главного цвета, весь текст на нём тёмный */
+.block:not(.team) { --quiet: var(--ink); background: var(--bright) }
+.block .screen { --quiet: #48656a }
 
 /* услуги: название, описание, состав */
 .rows, .rows ul { margin: 0; padding: 0; list-style: none }
