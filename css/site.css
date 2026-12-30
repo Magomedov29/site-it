@@ -37,7 +37,8 @@ header.solid, header.open { background: var(--white); border-color: var(--line) 
 :is(.logo, .mark) .sub { height: calc(var(--w) * .0803) }
 [dir=ltr] :is(.logo, .mark) { --w: 80px }
 [dir=ltr] :is(.logo, .mark) svg { height: calc(var(--w) * .3412) }
-[dir=ltr] :is(.logo, .mark) .sub { width: 98.5%; height: calc(var(--w) * .1211) } /* ширина на волос уже, чтобы S не выходила за круглую O */
+[dir=ltr] :is(.logo, .mark) .sub { height: calc(var(--w) * .1211) }
+:is(.logo, .mark) svg, symbol { overflow: visible } /* иначе браузер подрезает крайние буквы, S и O */
 :is(.solid, .open) .logo svg { fill: var(--ink) }
 nav { display: flex; gap: clamp(18px, 2.2vw, 36px); margin-inline: auto }
 .lang { display: flex; gap: 14px }
