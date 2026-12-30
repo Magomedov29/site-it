@@ -1,8 +1,8 @@
 // Тексты сайта. Арабский лежит в page.html, здесь остальные языки. Порядок как на странице.
 module.exports = {
   en: {
-    title: 'KIRO | Web design, mobile apps and business automation in Saudi Arabia',
-    description: 'We design websites and online stores, develop mobile apps and automate business in Saudi Arabia with AI assistants that answer your customers. Tell us about your project.',
+    title: 'KIRO | Web design, mobile apps and business automation',
+    description: 'We design websites and online stores, develop mobile apps and automate businesses worldwide with AI assistants that answer your customers. Tell us about your project.',
     nav: 'Site sections',
     navTeam: 'Team',
     navServices: 'Services',
@@ -12,7 +12,7 @@ module.exports = {
     lang: 'Language',
     menu: 'Menu',
     h1: 'We build websites and apps, and automate business.',
-    lead: 'kiro is an IT company serving businesses in Saudi Arabia. The system handles requests, invoices and reports, and an AI assistant answers your customers. We stay with you after launch.',
+    lead: 'kiro is an IT company serving businesses worldwide. The system handles requests, invoices and reports, and an AI assistant answers your customers. We stay with you after launch.',
     cta: 'Tell us about your project',
     teamH: 'Team',
     n1: 'Adam',
@@ -98,7 +98,7 @@ module.exports = {
     lang: 'Язык',
     menu: 'Меню',
     h1: 'Создаём сайты и\u00a0приложения. Автоматизируем бизнес.',
-    lead: 'kiro\u00a0— IT-компания. Заявки, счета и\u00a0отчёты обрабатывает система, клиентам отвечает ИИ-\u2060помощник. А\u00a0мы остаёмся с\u00a0вами и\u00a0после запуска.',
+    lead: 'kiro\u00a0— IT-компания для бизнеса по\u00a0всему миру. Заявки, счета и\u00a0отчёты обрабатывает система, клиентам отвечает ИИ-\u2060помощник. А\u00a0мы остаёмся с\u00a0вами и\u00a0после запуска.',
     cta: 'Расскажите о проекте',
     teamH: 'Команда',
     n1: 'Адам',

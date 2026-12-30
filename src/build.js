@@ -8,8 +8,8 @@ const root = path.join(__dirname, '..');
 const page = fs.readFileSync(path.join(__dirname, 'page.html'), 'utf8');
 const texts = {
   ar: {
-    title: 'كيرو | تصميم مواقع وتطبيقات وأتمتة الأعمال في السعودية',
-    description: 'نصمّم المواقع والمتاجر الإلكترونية، ونطوّر تطبيقات الجوال، ونؤتمت أعمال الشركات في السعودية بمساعدين أذكياء يردّون على عملائك. حدّثنا عن مشروعك.',
+    title: 'كيرو | تصميم مواقع وتطبيقات وأتمتة الأعمال',
+    description: 'نصمّم المواقع والمتاجر الإلكترونية، ونطوّر تطبيقات الجوال، ونؤتمت أعمال الشركات حول العالم بمساعدين أذكياء يردّون على عملائك. حدّثنا عن مشروعك.',
     hello: 'السلام عليكم، أريد مناقشة مشروع.',
   },
   ...require('./texts.js'),
@@ -38,7 +38,7 @@ const head = (lang, up) => {
     '@graph': [
       {
         '@type': 'Organization', '@id': `${site}#company`, name: 'KIRO', alternateName: ['كيرو', 'KIRO - IT Solutions'], url: site, logo: `${site}kaf-180.png`,
-        description: t.description, areaServed: { '@type': 'Country', name: 'Saudi Arabia' },
+        description: t.description, areaServed: 'Worldwide',
         hasOfferCatalog: {
           '@type': 'OfferCatalog', name: t.servicesH,
           itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t[s].replace(/\u00ad/g, ''), description: t[`${s}p`] } })),
