@@ -24,7 +24,7 @@ const check = async (browser, [width, height]) => {
     }));
     if (wide > 0) fail(lang, `страница шире экрана на ${wide}px`);
     if (empty) fail(lang, `пустых текстов: ${empty}`);
-    for (const id of ['services', 'cases', 'approach', 'contact']) {
+    for (const id of ['services', 'cases', 'approach', 'team', 'contact']) {
       if (width <= 860) await page.click('#menu');
       await page.click(`#nav a[href="#${id}"]`);
       await page.waitForFunction(id => document.querySelector('#nav [aria-current]')?.hash === `#${id}`, id, { timeout: 2000 }).catch(() => {});
@@ -37,6 +37,11 @@ const check = async (browser, [width, height]) => {
       if (current !== `#${id}`) fail(lang, `${id}: в меню выделен ${current}`);
       if (id === 'contact' && left > 1) fail(lang, `до низа страницы не хватает ${left}px`);
     }
+    for (const row of await page.locator('.rows details').all()) {
+      await row.locator('summary').click();
+      if (!await row.locator('ul').isVisible()) fail(lang, 'услуга не раскрылась');
+    }
+    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fail(lang, 'раскрытые услуги шире экрана');
     await page.click('#up');
     const back = await page.waitForFunction(() => scrollY === 0, null, { timeout: 2000 }).catch(() => null);
     if (!back) fail(lang, 'кнопка «наверх» не вернула к началу');
