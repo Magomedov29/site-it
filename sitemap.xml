@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://magomedov29.github.io/site-it/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://magomedov29.github.io/site-it/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://magomedov29.github.io/site-it/en/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://magomedov29.github.io/site-it/ru/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://magomedov29.github.io/site-it/en/"/>
+    <loc>https://itkiro.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://itkiro.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itkiro.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://itkiro.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itkiro.com/en/"/>
   </url>
   <url>
-    <loc>https://magomedov29.github.io/site-it/en/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://magomedov29.github.io/site-it/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://magomedov29.github.io/site-it/en/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://magomedov29.github.io/site-it/ru/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://magomedov29.github.io/site-it/en/"/>
+    <loc>https://itkiro.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://itkiro.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itkiro.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://itkiro.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itkiro.com/en/"/>
   </url>
   <url>
-    <loc>https://magomedov29.github.io/site-it/ru/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://magomedov29.github.io/site-it/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://magomedov29.github.io/site-it/en/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://magomedov29.github.io/site-it/ru/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://magomedov29.github.io/site-it/en/"/>
+    <loc>https://itkiro.com/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://itkiro.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itkiro.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://itkiro.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itkiro.com/en/"/>
   </url>
 </urlset>

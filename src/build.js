@@ -1,7 +1,7 @@
 // Собирает три страницы, карту сайта и robots.txt: node src/build.js
 const fs = require('fs'), path = require('path');
-const site = 'https://magomedov29.github.io/site-it/'; // при запуске на своём домене поменять здесь
-const live = false;                                    // и поставить true: сайт откроется для поисковиков
+const site = 'https://itkiro.com/';
+const live = false; // true откроет сайт для поисковиков
 const phone = '';                                      // номер WhatsApp с кодом страны, только цифры: 9665XXXXXXXX. Пока пусто, WhatsApp открывается без адресата
 
 const root = path.join(__dirname, '..');

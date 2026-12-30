@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://magomedov29.github.io/site-it/sitemap.xml
+Sitemap: https://itkiro.com/sitemap.xml
