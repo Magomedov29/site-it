@@ -1,0 +1,6 @@
+{
+  // Хостинг Cloudflare: сайт из готовых файлов, без серверного кода
+  "name": "site-it",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
+}

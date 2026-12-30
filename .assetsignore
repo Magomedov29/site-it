@@ -1,0 +1,8 @@
+# Рабочие файлы, которые не должны попадать на сайт
+.*
+README.md
+node_modules
+shots
+src
+tools
+wrangler.jsonc
