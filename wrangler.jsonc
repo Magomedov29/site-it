@@ -2,5 +2,9 @@
   // Хостинг Cloudflare: сайт из готовых файлов, без серверного кода
   "name": "site-it",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./" }
+  "assets": { "directory": "./" },
+  "routes": [
+    { "pattern": "itkiro.com", "custom_domain": true },
+    { "pattern": "www.itkiro.com", "custom_domain": true }
+  ]
 }
