@@ -140,11 +140,12 @@ figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid
 .whatsapp { background: linear-gradient(#07ec6e, #00d845); color: var(--ink); transition: box-shadow .2s } /* зелёный с иконки приложения WhatsApp */
 .whatsapp svg { overflow: visible; width: 21px; fill: #fff; stroke: #fff; stroke-width: .7 } /* обводка делает линии толще, как на иконке */
 .whatsapp:hover { background: linear-gradient(#07ec6e, #00d845); box-shadow: inset 0 0 0 99px rgb(255 255 255 / .25) } /* осветляем поверх: смена самого фона мигает */
-.email { display: flex; border-radius: var(--r); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3) }
+.email { --edge: rgb(255 255 255 / .3); display: flex; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--edge) }
 .email .btn { background: none }
-.email a { padding-inline-end: 5px }
 .email svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
 #email svg { stroke: #4da3ff; stroke-width: 2.2 } /* синяя собачка: сразу видно, что это почта */
+#copy { position: relative }
+#copy::before { content: ""; position: absolute; inset-block: 1px; inset-inline-start: 0; width: 1px; background: var(--edge) } /* отступ в 1px: линия доходит до рамки, но не ложится на неё */
 #copy path:last-child, #copy.done path:first-child { display: none } /* после копирования вместо листов галочка */
 #copy.done path:last-child { display: inline }
 #copy.done { color: #25d366 }
