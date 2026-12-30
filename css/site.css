@@ -137,9 +137,9 @@ figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid
 .ways { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px }
 .ways .btn { gap: 8px; min-height: 44px; padding-inline: 13px; font-size: 15px }
 .ways svg { flex: none; width: 18px; fill: currentColor }
-.whatsapp { background: linear-gradient(#07ec6e, #00d845); color: var(--ink) } /* зелёный с иконки приложения WhatsApp */
+.whatsapp { background: linear-gradient(#07ec6e, #00d845); color: var(--ink); transition: box-shadow .2s } /* зелёный с иконки приложения WhatsApp */
 .whatsapp svg { overflow: visible; width: 21px; fill: #fff; stroke: #fff; stroke-width: .7 } /* обводка делает линии толще, как на иконке */
-.whatsapp:hover { background: #3df58f }
+.whatsapp:hover { background: linear-gradient(#07ec6e, #00d845); box-shadow: inset 0 0 0 99px rgb(255 255 255 / .25) } /* осветляем поверх: смена самого фона мигает */
 .email { display: flex; border-radius: var(--r); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3) }
 .email .btn { background: none }
 .email a { padding-inline-end: 5px }
