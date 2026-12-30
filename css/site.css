@@ -134,8 +134,8 @@ figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid
 .contact { --pad: var(--gap); scroll-margin-top: calc(-40px - var(--pad)); padding: var(--pad) var(--gutter); display: flex; flex-direction: column; align-items: start }
 .contact h2 { font-size: clamp(40px, 6vw, 92px) }
 .contact p { margin-top: 12px; font-size: 18px; color: var(--quiet) }
-.mail { margin-block: clamp(40px, 5vw, 76px) 28px; font: 500 clamp(26px, 4.6vw, 72px)/1.15 Onest, system-ui, sans-serif; letter-spacing: -.03em; color: var(--bright); white-space: nowrap; transition: color .2s }
-.mail:hover { color: var(--white) }
+.whatsapp { gap: 14px; min-height: clamp(64px, 6vw, 84px); margin-top: clamp(36px, 4.4vw, 64px); padding-inline: clamp(26px, 3vw, 44px); border-radius: var(--r); font-size: clamp(20px, 2vw, 28px); font-weight: 600 }
+.whatsapp svg { flex: none; width: 1.35em; fill: currentColor }
 .contact .btn { background: var(--bright); color: var(--ink) }
 .contact .btn:hover { background: var(--white) }
 .mark { --w: 120px }
@@ -177,6 +177,5 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 @media (max-width: 520px) { .shop .screen { grid-template-columns: minmax(0, 1fr) } }
 @media (min-width: 861px) and (max-height: 760px) {
   .contact { --pad: 56px }
-  .mail { margin-block: 32px 24px }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } }

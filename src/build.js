@@ -2,6 +2,7 @@
 const fs = require('fs'), path = require('path');
 const site = 'https://magomedov29.github.io/site-it/'; // при запуске на своём домене поменять здесь
 const live = false;                                    // и поставить true: сайт откроется для поисковиков
+const phone = '';                                      // номер WhatsApp с кодом страны, только цифры: 9665XXXXXXXX. Пока пусто, WhatsApp открывается без адресата
 
 const root = path.join(__dirname, '..');
 const page = fs.readFileSync(path.join(__dirname, 'page.html'), 'utf8');
@@ -9,6 +10,7 @@ const texts = {
   ar: {
     title: 'كيرو | تصميم مواقع وتطبيقات وأتمتة الأعمال في السعودية',
     description: 'نصمّم المواقع والمتاجر الإلكترونية، ونطوّر تطبيقات الجوال، ونؤتمت أعمال الشركات في السعودية بمساعدين أذكياء يردّون على عملائك. حدّثنا عن مشروعك.',
+    hello: 'السلام عليكم، أريد مناقشة مشروع.',
   },
   ...require('./texts.js'),
 };
@@ -76,11 +78,11 @@ for (const lang in dirs) {
       .replace(/(<ul data-t="(\w+)">).*?<\/ul>/g, (_, open, key) => `${open}${get(key).map(v => `<li>${esc(v)}</li>`).join('')}</ul>`)
       .replace(/(data-t="(\w+)"[^>]*>)[^<]+</g, (_, open, key) => `${open}${esc(get(key))}<`)
       .replace(/data-t-label="(\w+)" aria-label="[^"]*"/g, (_, key) => `aria-label="${esc(get(key))}"`)
-      .replace(/data-(copied|select)="[^"]*"/g, (_, key) => `data-${key}="${esc(get(key))}"`)
       .replace(/<symbol id="(logo|tag)" .*?<\/symbol>/gs, '').replace(/id="(logo|tag)-latin"/g, 'id="$1"');
   } else html = html.replace(/<symbol id="(logo|tag)-latin" .*?<\/symbol>/gs, '');
   html = html
     .replace('<!--head-->', () => head(lang, up))
+    .replace('href="#whatsapp"', () => `href="https://wa.me/${phone}?text=${encodeURIComponent(get('hello'))}"`)
     .replace(/<!-- .*? -->\n/gs, '')
     .replace(/ data-t(-label)?="\w+"/g, '')
     .replace(/<a data-lang="(\w+)"/g, (a, l) => `${a} href="${up + dirs[l] || './'}"${l === lang ? ' aria-current="page"' : ''}`)

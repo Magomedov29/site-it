@@ -7,7 +7,7 @@
 | Что поменять | Где |
 | --- | --- |
 | Логотип и надпись под ним | `src/page.html`: `<symbol id="tag">`, `<symbol id="tag-latin">`, `<symbol id="logo">` для арабского, `<symbol id="logo-latin">` для английского и русского |
-| Почта (сейчас заглушка `hello@kiro.example`) | `src/page.html`, ссылка `#mail`: и `href`, и текст |
+| Номер WhatsApp (сейчас пусто: WhatsApp открывается без адресата) | `src/build.js`, строка `phone` |
 | Арабские тексты | `src/page.html`, заголовок и описание для поиска в `src/build.js` |
 | Английские и русские тексты | `src/texts.js` |
 | Фото команды | `team/`, 960×1200, имена `n1`, `n2` и должности `p1`, `p2` в текстах |

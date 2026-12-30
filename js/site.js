@@ -118,18 +118,5 @@
     } else canvas.remove();
   } else canvas.remove();
 
-  // ——— Копирование адреса
-  const mail = $('#mail'), button = $('#copy');
-  let timer;
-  button.dataset.label = button.textContent;
-  button.addEventListener('click', async () => {
-    let done = 'copied';
-    try { await navigator.clipboard.writeText(mail.textContent); }
-    catch { done = 'select'; getSelection().selectAllChildren(mail); }
-    button.textContent = button.dataset[done];
-    clearTimeout(timer);
-    timer = setTimeout(() => { button.textContent = button.dataset.label; }, 2200);
-  });
-
   update();
 }
