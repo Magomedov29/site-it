@@ -21,6 +21,8 @@ h1, h2, h3 { text-wrap: balance; font-family: Kufam, Onest, Tahoma, sans-serif; 
 a { color: inherit; text-decoration: none }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px }
+.symbols { position: absolute }
+small { font-size: inherit }
 ::selection { background: var(--ink); color: var(--bright) }
 
 .btn { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 6px; background: var(--ink); color: var(--white); font-weight: 500; white-space: nowrap; transition: background .2s, color .2s }
@@ -35,15 +37,14 @@ header.solid, header.open { background: var(--white); border-color: var(--line) 
 :is(.logo, .mark) .sub { height: calc(var(--w) * .0803) }
 [dir=ltr] :is(.logo, .mark) { --w: 80px }
 [dir=ltr] :is(.logo, .mark) svg { height: calc(var(--w) * .3412) }
-[dir=ltr] :is(.logo, .mark) .sub { height: calc(var(--w) * .1211) }
-[dir=ltr] :is(.logo, .mark) .sub { width: 98.5% } /* на волос уже, чтобы S не выходила за круглую O */
+[dir=ltr] :is(.logo, .mark) .sub { width: 98.5%; height: calc(var(--w) * .1211) } /* ширина на волос уже, чтобы S не выходила за круглую O */
 :is(.solid, .open) .logo svg { fill: var(--ink) }
 nav { display: flex; gap: clamp(18px, 2.2vw, 36px); margin-inline: auto }
 .lang { display: flex; gap: 14px }
 header :is(nav a, .lang a) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 28px; font-size: 16px; transition: color .25s }
 /* текущий раздел и язык: белые на цвете, на белой шапке тёмные среди серых */
 header [aria-current] { color: var(--white) }
-header:is(.solid, .open) :is(nav a, .lang a) { color: #6b8286 }
+header:is(.solid, .open) :is(nav a, .lang a) { color: #61777b }
 header:is(.solid, .open) :is(nav, .lang) [aria-current] { color: var(--ink) }
 @media (hover: hover) {
   header :is(nav a, .lang a):hover { color: var(--white) }
@@ -71,7 +72,7 @@ header:is(.solid, .open) :is(nav, .lang) [aria-current] { color: var(--ink) }
 .intro p, figcaption p { font-size: 18px; color: var(--quiet); max-width: 32em }
 
 /* фон чередуется: услуги и подход на главном цвете с тёмным текстом, кейсы и команда на белом */
-:is(#services, .approach) { --quiet: rgb(6 41 45 / .8); --thin: 1px solid rgb(6 41 45 / .35); background: var(--bright) }
+:is(#services, #approach) { --quiet: rgb(6 41 45 / .8); --thin: 1px solid rgb(6 41 45 / .35); background: var(--bright) }
 
 /* услуги: значок, название и тихое описание, состав открывается по нажатию */
 .rows, .rows ul { margin: 0; padding: 0; list-style: none }

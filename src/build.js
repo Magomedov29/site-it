@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path');
 const site = 'https://itkiro.com/';
 const live = false; // true откроет сайт для поисковиков
-const phone = '';                                      // номер WhatsApp с кодом страны, только цифры: 9665XXXXXXXX. Пока пусто, WhatsApp открывается без адресата
+const phone = ''; // номер WhatsApp: код страны и номер, только цифры. Пока пусто, WhatsApp открывается без адресата
 
 const root = path.join(__dirname, '..');
 const page = fs.readFileSync(path.join(__dirname, 'page.html'), 'utf8');
@@ -32,7 +32,7 @@ const alternates = [...Object.entries(dirs), ['x-default', dirs.en]];
 for (const [, key, text] of page.matchAll(/data-t="(\w+)"[^>]*>([^<]*)</g)) if (text) texts.ar[key] = text;
 
 const head = (lang, up) => {
-  const t = texts[lang], url = site + dirs[lang], image = `${site}og/${lang}.png`;
+  const t = texts[lang], url = site + dirs[lang], image = `${site}og/${lang}.jpg`;
   const about = {
     '@context': 'https://schema.org',
     '@graph': [

@@ -20,8 +20,8 @@
 
 ## Хостинг
 
-Адрес: https://itkiro.com/ (Cloudflare, проект `site-it`, ветка `main`). Обновляется сам после каждого push, что не попадает на сайт, перечислено в `.assetsignore`. Старый адрес для показа: https://magomedov29.github.io/site-it/.
+Адрес: https://itkiro.com/ (Cloudflare, проект `site-it`, ветка `main`). Обновляется сам после каждого push. Что не попадает на сайт, перечислено в `.assetsignore`. Старый адрес для показа: https://magomedov29.github.io/site-it/.
 
 От поисковиков закрыто. Чтобы открыть: в `src/build.js` поставить `live = true` и собрать заново.
 
-`node tools/check.js <адрес>` проверяет сайт на десяти размерах экрана и трёх языках (нужен Playwright).
+`node tools/check.js <адрес>` проверяет сайт на одиннадцати размерах экрана и трёх языках (нужен Playwright).

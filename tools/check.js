@@ -27,9 +27,9 @@ const check = async (browser, [width, height]) => {
     for (const id of ['services', 'cases', 'approach', 'team', 'contact']) {
       if (width <= 860) await page.click('#menu');
       await page.click(`#nav a[href="#${id}"]`);
-      await page.waitForFunction(id => document.querySelector('#nav [aria-current]')?.hash === `#${id}`, id, { timeout: 2000 }).catch(() => {});
-      const { top, left, current } = await page.evaluate(id => ({
-        top: Math.round(document.querySelector(`#${id} h2`).getBoundingClientRect().top),
+      await page.waitForFunction(hash => document.querySelector('#nav [aria-current]')?.hash === hash, `#${id}`, { timeout: 2000 }).catch(() => {});
+      const { top, left, current } = await page.evaluate(part => ({
+        top: Math.round(document.querySelector(`#${part} h2`).getBoundingClientRect().top),
         left: Math.round(document.documentElement.scrollHeight - innerHeight - scrollY),
         current: document.querySelector('#nav [aria-current]')?.hash,
       }), id);
@@ -55,7 +55,7 @@ const checkSeo = async browser => {
   const context = await browser.newContext({ javaScriptEnabled: false }), page = await context.newPage(), errors = [];
   for (const lang in pages) {
     await page.goto(url + pages[lang]);
-    const get = (css, name) => page.locator(css).evaluateAll((all, name) => all.map(e => name ? e.getAttribute(name) : e.textContent), name);
+    const get = (css, name) => page.locator(css).evaluateAll((all, attr) => all.map(e => attr ? e.getAttribute(attr) : e.textContent), name);
     const [title] = await get('title'), [about] = await get('meta[name=description]', 'content');
     const [canonical] = await get('link[rel=canonical]', 'href'), langs = await get('link[hreflang]', 'hreflang');
     if (title.length < 30 || title.length > 70) errors.push(`${lang}: длина заголовка ${title.length}`);
@@ -64,8 +64,9 @@ const checkSeo = async browser => {
     if (langs.join() !== 'ar,en,ru,x-default') errors.push(`${lang}: hreflang ${langs}`);
     if ((await get('h1')).length !== 1) errors.push(`${lang}: главный заголовок не один`);
     JSON.parse((await get('script[type="application/ld+json"]'))[0]);
-    const image = await context.request.get(`${url}og/${lang}.png`);
+    const image = await context.request.get(`${url}og/${lang}.jpg`);
     if (!image.ok()) errors.push(`${lang}: нет картинки для карточки`);
+    else if ((await image.body()).length > 300e3) errors.push(`${lang}: картинка для карточки тяжелее 300 КБ, WhatsApp может её не показать`);
   }
   await context.close();
   return errors;

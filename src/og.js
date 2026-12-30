@@ -1,4 +1,5 @@
 // Картинки для карточки ссылки в WhatsApp и соцсетях: node src/og.js http://localhost:8123/ (нужен Playwright)
+const path = require('path');
 const { chromium } = require('playwright');
 const url = process.argv[2];
 
@@ -20,7 +21,7 @@ const url = process.argv[2];
     });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(200);
-    await page.screenshot({ path: `og/${lang}.png` });
+    await page.screenshot({ path: path.join(__dirname, `../og/${lang}.jpg`), quality: 88 });
   }));
   await browser.close();
 })();
