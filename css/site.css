@@ -143,6 +143,7 @@ figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid
 .email .btn { background: none }
 .email a { padding-inline-end: 5px }
 .email svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+#email svg { stroke: #4da3ff; stroke-width: 2.2 } /* синяя собачка: сразу видно, что это почта */
 #copy path:last-child, #copy.done path:first-child { display: none } /* после копирования вместо листов галочка */
 #copy.done path:last-child { display: inline }
 #copy.done { color: #25d366 }
