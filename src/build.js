@@ -78,6 +78,7 @@ for (const lang in dirs) {
       .replace(/(<ul data-t="(\w+)">).*?<\/ul>/g, (_, open, key) => `${open}${get(key).map(v => `<li>${esc(v)}</li>`).join('')}</ul>`)
       .replace(/(data-t="(\w+)"[^>]*>)[^<]+</g, (_, open, key) => `${open}${esc(get(key))}<`)
       .replace(/data-t-label="(\w+)" aria-label="[^"]*"/g, (_, key) => `aria-label="${esc(get(key))}"`)
+      .replace(/data-copied="[^"]*"/, () => `data-copied="${esc(get('copied'))}"`)
       .replace(/<symbol id="(logo|tag)" .*?<\/symbol>/gs, '').replace(/id="(logo|tag)-latin"/g, 'id="$1"');
   } else html = html.replace(/<symbol id="(logo|tag)-latin" .*?<\/symbol>/gs, '');
   html = html

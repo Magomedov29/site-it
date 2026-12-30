@@ -20,7 +20,7 @@ const check = async (browser, [width, height]) => {
     await page.screenshot({ path: `shots/${width}x${height}-${lang}.png`, fullPage: true });
     const { wide, empty } = await page.evaluate(() => ({
       wide: document.documentElement.scrollWidth - innerWidth,
-      empty: [...document.querySelectorAll('h1, h2, h3, p, li, nav a, .btn')].filter(e => !e.textContent || e.textContent.includes('undefined')).length,
+      empty: [...document.querySelectorAll('h1, h2, h3, p, li, nav a, .btn')].map(e => e.textContent || e.ariaLabel).filter(text => !text || text.includes('undefined')).length,
     }));
     if (wide > 0) fail(lang, `страница шире экрана на ${wide}px`);
     if (empty) fail(lang, `пустых текстов: ${empty}`);

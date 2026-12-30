@@ -135,12 +135,18 @@ figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid
 .contact h2 { font-size: clamp(40px, 6vw, 92px) }
 .contact p { margin-top: 12px; font-size: 18px; color: var(--quiet) }
 .ways { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px }
-.ways .btn { gap: 8px; min-height: 44px; padding-inline: 16px; font-size: 15px }
+.ways .btn { gap: 8px; min-height: 44px; padding-inline: 13px; font-size: 15px }
 .ways svg { flex: none; width: 18px; fill: currentColor }
 .whatsapp { background: #25d366; color: var(--ink) } /* зелёный самого WhatsApp */
 .whatsapp:hover { background: var(--white) }
-.email { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3) }
-.email svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round }
+.email { display: flex; border-radius: var(--r); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3) }
+.email .btn { background: none }
+.email a { padding-inline-end: 5px }
+.email svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+#copy path:last-child, #copy.done path:first-child { display: none } /* после копирования вместо листов галочка */
+#copy.done path:last-child { display: inline }
+#copy.done { color: #25d366 }
+@media (hover: hover) { .email .btn:hover { color: var(--bright) } }
 .mark { --w: 120px }
 [dir=ltr] .mark { --w: 106px }
 footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px var(--gutter) 32px; border-top: 1px solid rgb(255 255 255 / .14); font-size: 15px; color: var(--quiet) }

@@ -53,6 +53,17 @@
     }
   }
 
+  // ——— Копирование почты: на две секунды значок становится галочкой; если нельзя скопировать, адрес выделяется
+  const copy = $('#copy'), address = $('#email bdi'), label = copy.ariaLabel;
+  let timer;
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(address.textContent); }
+    catch { getSelection().selectAllChildren(address); return; }
+    copy.classList.add('done'); copy.ariaLabel = copy.dataset.copied;
+    clearTimeout(timer);
+    timer = setTimeout(() => { copy.classList.remove('done'); copy.ariaLabel = label; }, 2000);
+  });
+
   // ——— Живой градиент первого экрана: считается в маленьком размере и растягивается, поэтому размытый и лёгкий
   const canvas = $('#flow'), gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
   if (gl) {
