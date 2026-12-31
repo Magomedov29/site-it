@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path');
 const site = 'https://itkiro.com/';
 const live = false; // true откроет сайт для поисковиков
-const phone = '79320112222'; // номер WhatsApp: код страны и номер, только цифры
+const phones = { ar: '966560736729', en: '966560736729', ru: '79320112222' }; // номера WhatsApp по языкам: код страны и номер, только цифры
 
 const root = path.join(__dirname, '..');
 const page = fs.readFileSync(path.join(__dirname, 'page.html'), 'utf8');
@@ -83,7 +83,7 @@ for (const lang in dirs) {
   } else html = html.replace(/<symbol id="(logo|tag)-latin" .*?<\/symbol>/gs, '');
   html = html
     .replace('<!--head-->', () => head(lang, up))
-    .replace('href="#whatsapp"', () => `href="https://wa.me/${phone}?text=${encodeURIComponent(get('hello'))}"`)
+    .replace('href="#whatsapp"', () => `href="https://wa.me/${phones[lang]}?text=${encodeURIComponent(get('hello'))}"`)
     .replace(/<!-- .*? -->\n/gs, '')
     .replace(/ data-t(-label)?="\w+"/g, '')
     .replace(/<a data-lang="(\w+)"/g, (a, l) => `${a} href="${up + dirs[l] || './'}"${l === lang ? ' aria-current="page"' : ''}`)
