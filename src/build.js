@@ -1,7 +1,7 @@
 // Собирает три страницы, карту сайта и robots.txt: node src/build.js
 const fs = require('fs'), path = require('path');
 const site = 'https://itkiro.com/';
-const live = false; // true откроет сайт для поисковиков
+const live = true; // false закроет сайт от поисковиков
 const phones = { ar: '966560736729', en: '966560736729', ru: '79320112222' }; // номера WhatsApp по языкам: код страны и номер, только цифры
 
 const root = path.join(__dirname, '..');
