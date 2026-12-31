@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path');
 const site = 'https://itkiro.com/';
 const live = false; // true откроет сайт для поисковиков
-const phone = ''; // номер WhatsApp: код страны и номер, только цифры. Пока пусто, WhatsApp открывается без адресата
+const phone = '79320112222'; // номер WhatsApp: код страны и номер, только цифры
 
 const root = path.join(__dirname, '..');
 const page = fs.readFileSync(path.join(__dirname, 'page.html'), 'utf8');

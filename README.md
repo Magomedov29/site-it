@@ -7,7 +7,7 @@
 | Что поменять | Где |
 | --- | --- |
 | Логотип и надпись под ним | `src/page.html`: `<symbol id="tag">`, `<symbol id="tag-latin">`, `<symbol id="logo">` для арабского, `<symbol id="logo-latin">` для английского и русского |
-| Номер WhatsApp (сейчас пусто: WhatsApp открывается без адресата) | `src/build.js`, строка `phone` |
+| Номер WhatsApp | `src/build.js`, строка `phone` |
 | Почта | `src/page.html`, ссылка `#email`: и `href`, и текст |
 | Арабские тексты | `src/page.html`, заголовок и описание для поиска в `src/build.js` |
 | Английские и русские тексты | `src/texts.js` |
