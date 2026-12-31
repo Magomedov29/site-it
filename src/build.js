@@ -1,4 +1,4 @@
-// Собирает три страницы, карту сайта и robots.txt: node src/build.js
+// Собирает три страницы, страницу ошибки, карту сайта и robots.txt: node src/build.js
 const fs = require('fs'), path = require('path');
 const site = 'https://itkiro.com/';
 const live = true; // false закроет сайт от поисковиков
@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..');
 const page = fs.readFileSync(path.join(__dirname, 'page.html'), 'utf8');
 const texts = {
   ar: {
-    title: 'كيرو | تصميم مواقع وتطبيقات وأتمتة الأعمال',
+    title: 'تصميم مواقع وتطبيقات وأتمتة الأعمال | كيرو KIRO',
     description: 'نصمّم المواقع والمتاجر الإلكترونية، ونطوّر تطبيقات الجوال، ونؤتمت أعمال الشركات حول العالم بمساعدين أذكياء يردّون على عملائك. حدّثنا عن مشروعك.',
     hello: 'السلام عليكم، أريد مناقشة مشروع.',
   },
@@ -38,13 +38,15 @@ const head = (lang, up) => {
     '@graph': [
       {
         '@type': 'Organization', '@id': `${site}#company`, name: 'KIRO', alternateName: ['كيرو', 'KIRO - IT Solutions'], url: site, logo: `${site}kaf-180.png`,
-        description: t.description, areaServed: 'Worldwide',
+        description: t.description, areaServed: 'Worldwide', email: page.match(/mailto:([^"]+)/)[1],
+        contactPoint: Object.entries(phones).map(([l, phone]) => ({ '@type': 'ContactPoint', contactType: 'sales', telephone: `+${phone}`, availableLanguage: l })),
         hasOfferCatalog: {
           '@type': 'OfferCatalog', name: t.servicesH,
-          itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t[s].replace(/\u00ad/g, ''), description: t[`${s}p`] } })),
+          itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t[s], description: t[`${s}p`] } })),
         },
       },
-      { '@type': 'WebPage', '@id': url, url, name: t.title, inLanguage: lang, about: { '@id': `${site}#company` } },
+      { '@type': 'WebSite', '@id': `${site}#site`, url: site, name: 'KIRO IT Solutions', alternateName: ['KIRO', 'كيرو', 'itkiro.com'], inLanguage: Object.keys(dirs), publisher: { '@id': `${site}#company` } },
+      { '@type': 'WebPage', '@id': url, url, name: t.title, description: t.description, inLanguage: lang, isPartOf: { '@id': `${site}#site` }, about: { '@id': `${site}#company` } },
     ],
   };
   return [
@@ -99,5 +101,28 @@ ${Object.values(dirs).map(dir => `  <url>
 ${alternates.map(([l, d]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${site}${d}"/>`).join('\n')}
   </url>`).join('\n')}
 </urlset>
+`);
+// страница ошибки: язык посетителя неизвестен, поэтому сразу три ссылки на главную
+write('404.html', `<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Собрано из src/build.js -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 | KIRO</title>
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="stylesheet" href="/css/fonts.css?v=${version('css/fonts.css')}">
+<link rel="stylesheet" href="/css/site.css?v=${version('css/site.css')}">
+</head>
+<body>
+<main class="lost">
+  <h1>404</h1>
+  <a class="btn" href="/" lang="ar" dir="rtl">الصفحة غير موجودة. إلى الرئيسية</a>
+  <a class="btn" href="/en/">Page not found. Go to the home page</a>
+  <a class="btn" href="/ru/" lang="ru">Страница не найдена. На главную</a>
+</main>
+</body>
+</html>
 `);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`);

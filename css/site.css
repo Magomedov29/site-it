@@ -168,6 +168,11 @@ figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid
 [dir=ltr] .mark { --w: 106px }
 footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px var(--gutter) 32px; border-top: 1px solid rgb(255 255 255 / .14); font-size: 15px; color: var(--quiet) }
 
+/* страница ошибки 404 */
+.lost { display: grid; place-content: center; justify-items: center; gap: 12px; min-height: 100vh; min-height: 100svh; padding: var(--gutter); background: var(--bright) }
+.lost h1 { font-size: clamp(88px, 16vw, 200px); line-height: 1.1 }
+.lost .btn { padding-inline: 16px; font-size: 15px }
+
 /* наверх: липнет к низу экрана, в конце страницы остаётся над подвалом */
 .up { position: sticky; z-index: 3; bottom: 20px; display: grid; place-items: center; width: 44px; height: 44px; margin-block: -64px 20px; margin-inline: auto 14px; border-radius: 50%; background: var(--ink); color: var(--white); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .3s, transform .3s, visibility .3s, background .3s, color .3s }
 .up.on { opacity: 1; visibility: visible; transform: none }

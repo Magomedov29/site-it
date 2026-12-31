@@ -63,7 +63,10 @@ const checkSeo = async browser => {
     if (!canonical.endsWith(`/${pages[lang]}`)) errors.push(`${lang}: canonical ${canonical}`);
     if (langs.join() !== 'ar,en,ru,x-default') errors.push(`${lang}: hreflang ${langs}`);
     if ((await get('h1')).length !== 1) errors.push(`${lang}: главный заголовок не один`);
-    JSON.parse((await get('script[type="application/ld+json"]'))[0]);
+    const graph = JSON.parse((await get('script[type="application/ld+json"]'))[0])['@graph'].map(e => e['@type']).join();
+    if (graph !== 'Organization,WebSite,WebPage') errors.push(`${lang}: разметка для поиска ${graph}`);
+    if ((await get('meta[name=robots]')).length) errors.push(`${lang}: страница закрыта от поисковиков`);
+    if ((await page.content()).includes('\u00ad')) errors.push(`${lang}: скрытый перенос внутри слова`);
     const image = await context.request.get(`${url}og/${lang}.jpg`);
     if (!image.ok()) errors.push(`${lang}: нет картинки для карточки`);
     else if ((await image.body()).length > 300e3) errors.push(`${lang}: картинка для карточки тяжелее 300 КБ, WhatsApp может её не показать`);
