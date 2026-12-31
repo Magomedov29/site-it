@@ -9,8 +9,9 @@
   nav.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && head.classList.contains('open')) { open(false); menu.focus(); } });
 
-  // ——— Логотип загружает страницу заново, с самого верха
-  $('.logo').addEventListener('click', e => { e.preventDefault(); location.replace(location.pathname); });
+  // ——— Логотип на главной загружает её заново, с самого верха; на странице услуги это обычная ссылка на главную
+  const logo = $('.logo');
+  if (logo.hash) logo.addEventListener('click', e => { e.preventDefault(); location.replace(location.pathname); });
 
   // ——— Обновление страницы всегда начинается с верха. Метка раздела (#contact) после перехода
   // убирается из адреса: иначе Safari при обновлении снова прокручивает к этому разделу
@@ -22,7 +23,7 @@
 
   // ——— Прокрутка: белая шапка, текущий раздел в меню, кнопка «наверх»
   const langs = $$('[data-lang]');
-  const links = [...nav.children].map(a => [a, $(a.hash)]);
+  const links = [...nav.children].map(a => [a, $(a.hash)]).filter(([, part]) => part); // на странице услуги есть только контакт
   const up = $('#up'), contact = $('#contact');
   const update = () => {
     head.classList.toggle('solid', scrollY > 8);
@@ -65,7 +66,7 @@
   });
 
   // ——— Живой градиент первого экрана: считается в маленьком размере и растягивается, поэтому размытый и лёгкий
-  const canvas = $('#flow'), gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+  const canvas = $('#flow'), gl = canvas?.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
   if (gl) {
     const shader = (type, source) => { const s = gl.createShader(type); gl.shaderSource(s, source); gl.compileShader(s); return s; };
     const program = gl.createProgram();
@@ -127,7 +128,7 @@
       }).observe(canvas);
       canvas.addEventListener('webglcontextlost', () => canvas.remove());
     } else canvas.remove();
-  } else canvas.remove();
+  } else canvas?.remove();
 
   update();
 }

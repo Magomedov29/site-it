@@ -6,6 +6,7 @@
   --quiet: #48656a;
   --white: #fff;
   --line: rgb(6 41 45 / .14);
+  --thin: 1px solid rgb(6 41 45 / .35);
   --gutter: max(5vw, 20px);
   --gap: clamp(72px, 9vw, 144px);
   --r: 10px;
@@ -73,7 +74,7 @@ header:is(.solid, .open) :is(nav, .lang) [aria-current] { color: var(--ink) }
 .intro p, figcaption p { font-size: 18px; color: var(--quiet); max-width: 32em }
 
 /* фон чередуется: услуги и подход на главном цвете с тёмным текстом, кейсы и команда на белом */
-:is(#services, #approach) { --quiet: rgb(6 41 45 / .8); --thin: 1px solid rgb(6 41 45 / .35); background: var(--bright) }
+:is(#services, #approach, #faq) { --quiet: rgb(6 41 45 / .8); background: var(--bright) }
 
 /* услуги: значок, название и тихое описание, состав открывается по нажатию */
 .rows, .rows ul { margin: 0; padding: 0; list-style: none }
@@ -93,6 +94,8 @@ header:is(.solid, .open) :is(nav, .lang) [aria-current] { color: var(--ink) }
 .rows ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; padding-inline: calc(var(--icon) + var(--name) + 2 * var(--space)) 20px; padding-bottom: clamp(28px, 2.6vw, 40px); font-size: 17px; line-height: 1.45 }
 .rows ul li { position: relative; padding-inline-start: 28px }
 .rows ul li::before { content: ""; position: absolute; inset-inline-start: 0; top: .725em; width: 16px; height: 1px; background: currentColor }
+.more { display: inline-block; margin-inline-start: calc(var(--icon) + var(--name) + 2 * var(--space)); margin-bottom: clamp(28px, 2.6vw, 40px); font-weight: 500; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px }
+.rows ul:has(+ .more) { padding-bottom: 20px }
 @media (prefers-reduced-motion: no-preference) {
   .rows details { interpolate-size: allow-keywords }
   .rows details::details-content { height: 0; overflow: clip; transition: height .3s, content-visibility .3s allow-discrete }
@@ -168,6 +171,20 @@ figure:not(.wide) { display: grid; grid-row: span 2; grid-template-rows: subgrid
 [dir=ltr] .mark { --w: 106px }
 footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px var(--gutter) 32px; border-top: 1px solid rgb(255 255 255 / .14); font-size: 15px; color: var(--quiet) }
 
+/* страница услуги: src/services.js */
+.top { padding: 144px var(--gutter) clamp(48px, 6vw, 96px); background: var(--bright) }
+.top .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px }
+.top h1 { max-width: 15em; margin-top: 8px; font-size: max(min(9.6vw, 42px), min(5.8vw, 88px)); line-height: 1.25 }
+:lang(en) .top h1, :lang(ru) .top h1 { line-height: 1.06; letter-spacing: -.03em }
+.top p { max-width: 34em; margin: 22px 0 30px; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.55 }
+.arrow { flex: none; width: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.back .arrow, [dir=rtl] .go .arrow { transform: scaleX(-1) }
+[dir=rtl] .back .arrow { transform: none }
+.block > h2 + .rows { margin-top: clamp(32px, 4vw, 60px) }
+#faq summary { grid-template-columns: 1fr 20px }
+#faq details p { max-width: 42em; padding-inline-end: 36px; padding-bottom: clamp(22px, 2.3vw, 36px) }
+.go { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: clamp(20px, 2vw, 30px) }
+
 /* страница ошибки 404 */
 .lost { display: grid; place-content: center; justify-items: center; gap: 12px; min-height: 100vh; min-height: 100svh; padding: var(--gutter); background: var(--bright) }
 .lost h1 { font-size: clamp(88px, 16vw, 200px); line-height: 1.1 }
@@ -203,6 +220,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
   .rows summary { grid-template-columns: var(--icon) 1fr 20px }
   .rows summary span { grid-area: 2 / 2 }
   .rows ul { grid-template-columns: minmax(0, 1fr); padding-inline: calc(var(--icon) + var(--space)) 0 }
+  .more { margin-inline-start: calc(var(--icon) + var(--space)) }
   .field { min-height: 380px }
   .wide .field { padding: 20px }
 }

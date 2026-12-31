@@ -3,6 +3,7 @@
 const { chromium } = require('playwright');
 const url = process.argv[2];
 const pages = { ar: '', en: 'en/', ru: 'ru/' };
+const services = ['sites', 'apps', 'chatbots', 'automation'];
 const proxy = url.startsWith('https') && process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined;
 const sizes = [[1920, 950], [1920, 721], [1920, 761], [1440, 900], [1366, 610], [1280, 640], [1000, 800], [820, 1100], [390, 844], [390, 660], [360, 640]];
 
@@ -53,21 +54,25 @@ const check = async (browser, [width, height]) => {
 // то, что читают поисковики: без скриптов, как в исходном коде страницы
 const checkSeo = async browser => {
   const context = await browser.newContext({ javaScriptEnabled: false }), page = await context.newPage(), errors = [];
-  for (const lang in pages) {
-    await page.goto(url + pages[lang]);
+  const seen = new Set();
+  for (const dir in pages) for (const slug of ['', ...services.map(name => `${name}/`)]) {
+    const lang = `${dir} /${slug}`, file = pages[dir] + slug;
+    await page.goto(url + file);
     const get = (css, name) => page.locator(css).evaluateAll((all, attr) => all.map(e => attr ? e.getAttribute(attr) : e.textContent), name);
     const [title] = await get('title'), [about] = await get('meta[name=description]', 'content');
     const [canonical] = await get('link[rel=canonical]', 'href'), langs = await get('link[hreflang]', 'hreflang');
     if (title.length < 30 || title.length > 70) errors.push(`${lang}: длина заголовка ${title.length}`);
     if (about.length < 100 || about.length > 180) errors.push(`${lang}: длина описания ${about.length}`);
-    if (!canonical.endsWith(`/${pages[lang]}`)) errors.push(`${lang}: canonical ${canonical}`);
+    if (!canonical.endsWith(`.com/${file}`)) errors.push(`${lang}: canonical ${canonical}`);
     if (langs.join() !== 'ar,en,ru,x-default') errors.push(`${lang}: hreflang ${langs}`);
+    if (seen.has(title) || seen.has(about)) errors.push(`${lang}: заголовок или описание повторяется`);
+    seen.add(title).add(about);
     if ((await get('h1')).length !== 1) errors.push(`${lang}: главный заголовок не один`);
     const graph = JSON.parse((await get('script[type="application/ld+json"]'))[0])['@graph'].map(e => e['@type']).join();
-    if (graph !== 'Organization,WebSite,WebPage') errors.push(`${lang}: разметка для поиска ${graph}`);
+    if (graph !== `Organization,WebSite,WebPage${slug && ',Service,BreadcrumbList,FAQPage'}`) errors.push(`${lang}: разметка для поиска ${graph}`);
     if ((await get('meta[name=robots]')).length) errors.push(`${lang}: страница закрыта от поисковиков`);
     if ((await page.content()).includes('\u00ad')) errors.push(`${lang}: скрытый перенос внутри слова`);
-    const image = await context.request.get(`${url}og/${lang}.jpg`);
+    const image = await context.request.get(`${url}og/${dir}.jpg`);
     if (!image.ok()) errors.push(`${lang}: нет картинки для карточки`);
     else if ((await image.body()).length > 300e3) errors.push(`${lang}: картинка для карточки тяжелее 300 КБ, WhatsApp может её не показать`);
   }
@@ -75,10 +80,46 @@ const checkSeo = async browser => {
   return errors;
 };
 
+// страницы услуг: ссылка с главной, языки, вопросы, возврат к услугам
+const checkServices = async (browser, width) => {
+  const page = await browser.newPage({ viewport: { width, height: 800 }, reducedMotion: 'reduce' }), errors = [];
+  page.on('pageerror', e => errors.push(`${width} ${page.url()}: ${e.message}`));
+  page.on('response', r => { if (r.status() > 399) errors.push(`${r.status()} ${r.url()}`); });
+  const at = file => page.waitForURL(u => u.pathname === new URL(url + file).pathname);
+  for (const name of services) {
+    await page.goto(url);
+    await page.locator('.rows details', { has: page.locator(`a[href="${name}/"]`) }).locator('summary').click();
+    await page.click(`a.more[href="${name}/"]`);
+    for (const lang in pages) {
+      const fail = text => errors.push(`${width} ${lang} ${name}: ${text}`);
+      await page.click(`[data-lang=${lang}]`);
+      await at(`${pages[lang]}${name}/`);
+      await page.evaluate(() => document.fonts.ready);
+      for (const row of await page.locator('#faq details').all()) {
+        await row.locator('summary').click();
+        if (!await row.locator('p').isVisible()) fail('ответ не раскрылся');
+      }
+      const { wide, cut } = await page.evaluate(() => ({
+        wide: document.documentElement.scrollWidth - innerWidth,
+        cut: [...document.querySelectorAll('h1, h2, h3, .btn')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent),
+      }));
+      if (wide > 0) fail(`страница шире экрана на ${wide}px`);
+      if (cut.length) fail(`не помещается: ${cut}`);
+      await page.screenshot({ path: `shots/${name}-${width}-${lang}.png`, fullPage: true });
+    }
+    await page.click('.back');
+    await at(pages.ru);
+    const top = await page.waitForFunction(() => { const y = document.querySelector('#services h2').getBoundingClientRect().top; return y > 72 && y < innerHeight; }, null, { timeout: 2000 }).catch(() => null);
+    if (!top) errors.push(`${width} ${name}: возврат не показал услуги`);
+  }
+  await page.close();
+  return errors;
+};
+
 (async () => {
   const browser = await chromium.launch({ proxy });
-  const errors = (await Promise.all([checkSeo(browser), ...sizes.map(size => check(browser, size))])).flat();
+  const errors = (await Promise.all([checkSeo(browser), ...[320, 390, 900, 1440].map(width => checkServices(browser, width)), ...sizes.map(size => check(browser, size))])).flat();
   await browser.close();
-  console.log(errors.length ? errors.join('\n') : `Всё в порядке: ${sizes.length} размеров, 3 языка, разметка для поиска`);
+  console.log(errors.length ? errors.join('\n') : `Всё в порядке: ${sizes.length} размеров, 3 языка, ${services.length} страницы услуг, разметка для поиска`);
   process.exitCode = errors.length ? 1 : 0;
 })();

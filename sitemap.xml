@@ -21,4 +21,88 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://itkiro.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://itkiro.com/en/"/>
   </url>
+  <url>
+    <loc>https://itkiro.com/sites/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://itkiro.com/sites/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itkiro.com/en/sites/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://itkiro.com/ru/sites/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itkiro.com/en/sites/"/>
+  </url>
+  <url>
+    <loc>https://itkiro.com/en/sites/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://itkiro.com/sites/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itkiro.com/en/sites/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://itkiro.com/ru/sites/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itkiro.com/en/sites/"/>
+  </url>
+  <url>
+    <loc>https://itkiro.com/ru/sites/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://itkiro.com/sites/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itkiro.com/en/sites/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://itkiro.com/ru/sites/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itkiro.com/en/sites/"/>
+  </url>
+  <url>
+    <loc>https://itkiro.com/apps/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://itkiro.com/apps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itkiro.com/en/apps/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://itkiro.com/ru/apps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itkiro.com/en/apps/"/>
+  </url>
+  <url>
+    <loc>https://itkiro.com/en/apps/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://itkiro.com/apps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itkiro.com/en/apps/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://itkiro.com/ru/apps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itkiro.com/en/apps/"/>
+  </url>
+  <url>
+    <loc>https://itkiro.com/ru/apps/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://itkiro.com/apps/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itkiro.com/en/apps/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://itkiro.com/ru/apps/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itkiro.com/en/apps/"/>
+  </url>
+  <url>
+    <loc>https://itkiro.com/chatbots/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://itkiro.com/chatbots/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itkiro.com/en/chatbots/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://itkiro.com/ru/chatbots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itkiro.com/en/chatbots/"/>
+  </url>
+  <url>
+    <loc>https://itkiro.com/en/chatbots/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://itkiro.com/chatbots/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itkiro.com/en/chatbots/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://itkiro.com/ru/chatbots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itkiro.com/en/chatbots/"/>
+  </url>
+  <url>
+    <loc>https://itkiro.com/ru/chatbots/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://itkiro.com/chatbots/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itkiro.com/en/chatbots/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://itkiro.com/ru/chatbots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itkiro.com/en/chatbots/"/>
+  </url>
+  <url>
+    <loc>https://itkiro.com/automation/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://itkiro.com/automation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itkiro.com/en/automation/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://itkiro.com/ru/automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itkiro.com/en/automation/"/>
+  </url>
+  <url>
+    <loc>https://itkiro.com/en/automation/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://itkiro.com/automation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itkiro.com/en/automation/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://itkiro.com/ru/automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itkiro.com/en/automation/"/>
+  </url>
+  <url>
+    <loc>https://itkiro.com/ru/automation/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://itkiro.com/automation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://itkiro.com/en/automation/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://itkiro.com/ru/automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://itkiro.com/en/automation/"/>
+  </url>
 </urlset>
